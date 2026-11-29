@@ -6,7 +6,7 @@
 <title>Portal Dokumen</title>
 <script src="https://cdn.jsdelivr.net/npm/vue@2.7.16/dist/vue.js"></script>
 <style>
-  :root{--bg:#f6f7f9;--card:#fff;--line:#e4e7ec;--text:#1d2433;--muted:#667085;--pri:#2457d6;--pri-d:#1b44a8;--ok:#0f7b45;--ok-bg:#e4f6ec;--warn:#9a5b00;--warn-bg:#fff2d9;--err:#b42318;--err-bg:#fdeceb}
+  :root{--bg:#f6f7f9;--card:#fff;--line:#e4e7ec;--text:#1d2433;--muted:#667085;--pri:#2457d6;--pri-d:#1b44a8;--g1:#2457d6;--g2:#5b3fd6;--g3:#0f766e;--soft:#e3ebfb;--ring:#d6e2ff;--aura:#dfe8ff;--sh:36,87,214;--ok:#0f7b45;--ok-bg:#e4f6ec;--warn:#9a5b00;--warn-bg:#fff2d9;--err:#b42318;--err-bg:#fdeceb}
   *{box-sizing:border-box}
   [v-cloak]{display:none}
   body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.45}
@@ -41,7 +41,7 @@
   .pmenu{position:relative}
   .pbtn{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px 4px 4px;cursor:pointer;font:inherit;color:inherit}
   .pbtn:hover{background:#f3f5fa}
-  .pav{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#2457d6,#0f766e);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+  .pav{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--g1),var(--g3));color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
   .pnm{font-size:13.5px;font-weight:600;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .pch{font-size:11px;color:var(--muted)}
   .pback{display:none}
@@ -49,7 +49,6 @@
   .phead{display:flex;flex-direction:column;padding:8px 10px 10px;border-bottom:1px solid var(--line);margin-bottom:4px}
   .pitem{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 10px;border-radius:8px;cursor:pointer;font:inherit;color:inherit}
   .pitem:hover{background:#f3f5fa}
-  .pitem.out{color:#b42318}
   .prole{margin-top:6px}
   .pid{margin-top:6px;font-size:12.5px}
   .idtag{font-family:ui-monospace,Menlo,Consolas,monospace;background:#eceff4;border-radius:6px;padding:2px 7px;font-size:12px}
@@ -176,7 +175,7 @@
   .pill .cloud svg{width:18px;height:18px}
   input[type=date]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px;background:#fff;color:var(--text);font-family:inherit}
   .tbadge{display:inline-block;min-width:18px;padding:0 6px;margin-left:6px;border-radius:99px;background:var(--err);color:#fff;font-size:11px;line-height:18px;text-align:center;font-weight:700}
-  .hero{background:linear-gradient(135deg,#2457d6 0%,#5b3fd6 100%);color:#fff;border-radius:16px;padding:18px;margin-bottom:12px;box-shadow:0 8px 24px rgba(36,87,214,.22)}
+  .hero{background:linear-gradient(135deg,var(--g1) 0%,var(--g2) 100%);color:#fff;border-radius:16px;padding:18px;margin-bottom:12px;box-shadow:0 8px 24px rgba(var(--sh),.22)}
   .hero-t{display:flex;justify-content:space-between;align-items:center;gap:12px}
   .hero-k{font-size:12px;opacity:.8;text-transform:uppercase;letter-spacing:.06em}
   .hero-n{font-size:20px;font-weight:700;margin-top:2px}
@@ -214,7 +213,7 @@
   .kcard.open .kb{background:#eef2f7;border-top:2px solid var(--uc,#2457d6)}
   .acc{transition:box-shadow .2s,border-color .2s}
   .acc.open{border-color:var(--pri,#2457d6);box-shadow:0 6px 18px rgba(16,24,40,.12)}
-  .acc.open .acc-h{background:#e3ebfb;background:color-mix(in srgb,var(--pri,#2457d6) 18%,#fff)}
+  .acc.open .acc-h{background:var(--soft);background:color-mix(in srgb,var(--pri,#2457d6) 18%,#fff)}
   .acc.open .acc-n{font-weight:800}
   .acc.open .acc-b{background:#eef2f7;border-top:2px solid var(--pri,#2457d6)}
   .kb .bar>i{background:var(--uc)}
@@ -275,22 +274,22 @@
   .lt-u,.lt-k,.lt-hc{display:none;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   @media(min-width:700px){.lt-u,.lt-k,.lt-hc{display:block}.lt-hm{display:none}}
   .lt-a{display:flex;gap:4px;align-items:center;justify-content:flex-end}
-  .hero.hp{background:linear-gradient(135deg,#0f766e 0%,#2457d6 100%);box-shadow:0 8px 24px rgba(15,118,110,.25)}
+  .hero.hp{background:linear-gradient(135deg,var(--g3) 0%,var(--g1) 100%);box-shadow:0 8px 24px rgba(var(--sh),.25)}
   .hero-sub{font-size:12.5px;opacity:.85;margin-top:2px}
   .tadd{display:flex;gap:8px;margin-top:10px}
   .tadd input{padding:9px 12px}
   .mini{background:none;border:0;cursor:pointer;color:var(--muted);font-size:15px;padding:4px 6px;border-radius:6px}
   .mini:hover{background:rgba(16,24,40,.07);color:var(--text)}
   input[type=email]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px;background:#fff;color:var(--text);font-family:inherit}
-  .auth{background:radial-gradient(1000px 420px at 50% -60px,#dfe8ff,transparent),var(--bg)}
+  .auth{background:radial-gradient(1000px 420px at 50% -60px,var(--aura),transparent),var(--bg)}
   .g2{max-width:410px;padding:30px 28px;border-radius:20px;box-shadow:0 16px 48px rgba(36,87,214,.13);border-color:#e2e8f7}
   @media(max-width:440px){.g2{padding:24px 18px}}
-  .brand{width:54px;height:54px;border-radius:15px;background:linear-gradient(135deg,#2457d6,#5b3fd6);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;box-shadow:0 8px 20px rgba(36,87,214,.28)}
+  .brand{width:54px;height:54px;border-radius:15px;background:linear-gradient(135deg,var(--g1),var(--g2));display:flex;align-items:center;justify-content:center;margin:0 auto 14px;box-shadow:0 8px 20px rgba(var(--sh),.28)}
   .brand svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .gt{text-align:center;font-size:23px;margin:0}
   .gs{text-align:center;color:var(--muted);font-size:14px;margin:6px 0 8px}
   .g2 input[type=text],.g2 input[type=password],.g2 input[type=email]{padding:12px 14px;border-radius:12px;transition:border-color .15s,box-shadow .15s}
-  .g2 input:focus{outline:0;border-color:var(--pri);box-shadow:0 0 0 3px #d6e2ff}
+  .g2 input:focus{outline:0;border-color:var(--pri);box-shadow:0 0 0 3px var(--ring)}
   .g2 .btn.block{padding:13px;font-size:15px;border-radius:12px;margin-top:18px}
   .idinput{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:22px!important;font-weight:700;letter-spacing:5px;text-align:center;text-transform:uppercase}
   .idinput::placeholder{letter-spacing:1px;font-size:15px;font-weight:400;text-transform:none;color:#98a2b3}
@@ -498,6 +497,30 @@
 .bc i{font-style:normal;font-size:15px}
 .bc.c1{background:#e8f0ff;color:#1e40af}.bc.c2{background:#fff1e0;color:#9a4a00}.bc.c3{background:#fff6d1;color:#7a5200}.bc.c4{background:#e4f8ec;color:#146c3a}
 .gid{margin-top:14px;padding-top:14px;border-top:1px solid #e8ecf6}
+html[data-tema=zamrud]{--pri:#0f766e;--pri-d:#0b5a54;--g1:#0f766e;--g2:#15803d;--g3:#0e7490;--soft:#dcf3ee;--ring:#c4ece4;--aura:#d4f1ea;--sh:15,118,110}
+html[data-tema=ungu]{--pri:#6d28d9;--pri-d:#5b21b6;--g1:#6d28d9;--g2:#c026d3;--g3:#4f46e5;--soft:#ece4fb;--ring:#e2d6fb;--aura:#e9defc;--sh:109,40,217}
+html[data-tema=jingga]{--pri:#c2410c;--pri-d:#9a3412;--g1:#ea580c;--g2:#db2777;--g3:#d97706;--soft:#fdeadb;--ring:#fcdcc2;--aura:#ffe9d6;--sh:234,88,12}
+html[data-tema=mawar]{--pri:#be185d;--pri-d:#9d174d;--g1:#be185d;--g2:#7c3aed;--g3:#e11d48;--soft:#fbe3ee;--ring:#f9d0e2;--aura:#fde1ee;--sh:190,24,93}
+.tema{padding:8px 10px 4px}
+.tema>span{display:block;font-size:12.5px;color:var(--muted);margin-bottom:7px}
+.tema .tw{display:flex;gap:9px;justify-content:space-between}
+.tema button{width:34px;height:34px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 0 0 1.5px #d0d5dd;cursor:pointer;padding:0;position:relative;transition:transform .15s}
+.tema button:hover{transform:scale(1.1)}
+.tema button.on{box-shadow:0 0 0 2.5px var(--pri)}
+.tema button.on::after{content:"\2713";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.pitem.out{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;background:#fdeceb;color:#b42318;font-weight:700;border:1.5px solid #f7c6c1;transition:background .15s,color .15s}
+.pitem.out:hover{background:#d92d20;color:#fff;border-color:#d92d20}
+.krow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;margin-top:10px;border:1px solid var(--line);border-radius:14px;background:#fafbfd;border-top:1px solid var(--line)}
+.krow:first-of-type{border-top:1px solid var(--line)}
+.kav{flex:none;width:38px;height:38px;border-radius:11px;color:#fff;font-style:normal;font-weight:800;font-size:16px;display:grid;place-items:center}
+.kinfo{flex:1;min-width:150px}
+.kinfo>b{display:block;line-height:1.25}
+.kmeta2{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px;font-size:12.5px}
+.kst{padding:1px 9px;border-radius:99px;font-weight:700;font-size:12px;background:#eef1f6;color:#475467}
+.kst.on{background:#e4f6ec;color:#0f7b45}.kst.warn{background:#fff2d9;color:#9a5b00}.kst.utama{background:#e8f0ff;color:var(--pri)}
+.kact{display:flex;gap:8px;margin-left:auto}
+.krow:first-child{margin-top:12px}
+@media(max-width:480px){.kact{width:100%}.kact .btn{flex:1}}
 </style>
 </head>
 <body>
@@ -631,8 +654,9 @@
               <input type="number" inputmode="numeric" min="10" max="32" step="1" v-model.number="fontPx" @input="terapkanFont(false)" @change="terapkanFont(true)" aria-label="Ukuran huruf dalam piksel">
               <button @click="fontPx=15; terapkanFont(true)" title="Kembalikan ke 15">Reset</button>
             </div>
+            <div class="tema"><span>Tema warna</span><div class="tw"><button v-for="t in temaDaftar" :key="t.v" :class="{on: tema===t.v}" :style="{background: 'linear-gradient(135deg,' + t.a + ',' + t.b + ')'}" :title="t.n" :aria-label="'Tema ' + t.n" @click="pilihTema(t.v)"></button></div></div>
             <label class="tanim"><span>Animasi</span><input type="checkbox" v-model="anim" @change="terapkanAnim()" aria-label="Animasi"></label>
-            <button class="pitem out" v-if="user" @click="menuOpen=false; tanyaKeluar()">&#8678; Keluar</button>
+            <button class="pitem out" v-if="user" @click="menuOpen=false; tanyaKeluar()"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>Keluar</button>
           </div>
         </div>
       </div>
@@ -891,25 +915,25 @@
 
       <!-- ----- KANTOR SAYA ----- -->
       <div v-if="tab==='kantor' && user">
-        <div class="card" style="margin-bottom:14px">
-          <h2 style="margin:0 0 6px">&#127970; Kantor saya</h2>
+        <div class="card pad" style="margin-bottom:14px">
+          <h2 style="margin:0 0 6px;font-size:19px">&#127970; Kantor saya</h2>
           <div class="muted">Gabungkan deadline dari beberapa ID_APP dalam satu tampilan ("Semua Kantor"). Mengunggah dokumen, link, dan pengaturan tetap dilakukan di tiap kantor.</div>
           <div style="margin-top:12px">
             <div class="krow" v-if="kantorSet.utama">
-              <span class="kn2">{{ namaKantor(kantorSet.utama) }}</span><span class="idtag">{{ kantorSet.utama }}</span><span class="badge b-adm">Utama</span>
-              <button class="btn ghost sm" v-if="kantorSet.utama!==tenant.id" @click="bukaKantor(kantorSet.utama)">Buka</button>
+              <i class="kav" :style="{background: warnaKantor(kantorSet.utama)}">{{ (namaKantor(kantorSet.utama) || '?').charAt(0).toUpperCase() }}</i>
+              <div class="kinfo"><b>{{ namaKantor(kantorSet.utama) }}</b><div class="kmeta2"><span class="idtag">{{ kantorSet.utama }}</span><span class="kst utama">Utama</span><span class="kst on" v-if="kantorSet.utama===tenant.id">Sedang dibuka</span></div></div>
+              <div class="kact"><button class="btn ghost sm" v-if="kantorSet.utama!==tenant.id" @click="bukaKantor(kantorSet.utama)">Buka</button></div>
             </div>
             <div class="krow" v-for="(x, i) in kantorSet.list" :key="x.id">
-              <span class="kn2"><i class="kdot" :style="{background: warnaKantor(x.id)}"></i>{{ x.nama }}</span><span class="idtag">{{ x.id }}</span>
-              <span class="muted">{{ x.id===tenant.id ? 'Sedang dibuka' : (sesiKantor(x.id) ? 'Sudah login' : 'Perlu login') }}</span>
-              <button class="btn ghost sm" v-if="x.id!==tenant.id" @click="bukaKantor(x.id)">Buka</button>
-              <button class="btn danger sm" @click="kantorHapus(x)">Hapus</button>
+              <i class="kav" :style="{background: warnaKantor(x.id)}">{{ (x.nama || '?').charAt(0).toUpperCase() }}</i>
+              <div class="kinfo"><b>{{ x.nama }}</b><div class="kmeta2"><span class="idtag">{{ x.id }}</span><span class="kst" :class="x.id===tenant.id ? 'on' : (sesiKantor(x.id) ? 'on' : 'warn')">{{ x.id===tenant.id ? 'Sedang dibuka' : (sesiKantor(x.id) ? 'Sudah login' : 'Perlu login') }}</span></div></div>
+              <div class="kact"><button class="btn ghost sm" v-if="x.id!==tenant.id" @click="bukaKantor(x.id)">Buka</button><button class="btn danger sm" @click="kantorHapus(x)">Hapus</button></div>
             </div>
             <div class="muted" v-if="!kantorSet.utama">Belum ada kantor tambahan. Kantor yang sedang Anda buka ({{ tenant.nama }}) akan menjadi <b>kantor utama</b> saat Anda menambahkan kantor pertama.</div>
           </div>
         </div>
 
-        <div class="card" style="margin-bottom:14px">
+        <div class="card pad" style="margin-bottom:14px">
           <h2 style="margin:0 0 6px">Tambah kantor</h2>
           <template v-if="kantorForm.langkah===1">
             <label>ID_APP kantor</label>
@@ -931,7 +955,7 @@
           </template>
         </div>
 
-        <div class="card">
+        <div class="card pad">
           <b>Tentang privasi</b>
           <div class="muted" style="margin-top:6px">Password tidak disimpan. Hanya sesi login yang tersimpan di perangkat ini. Daftar kantor tambahan juga disimpan di spreadsheet kantor utama dalam bentuk samaran (seperti deadline privat) agar terbawa ke perangkat lain. Admin tidak melihat isinya secara langsung, tetapi ini bukan enkripsi penuh. Kantor tambahan tidak mengetahui kantor lain Anda.</div>
           <div style="margin-top:10px" v-if="kantorSet.utama"><button class="btn danger sm" @click="keluarSemua">Keluar dari semua kantor</button></div>
@@ -1968,7 +1992,7 @@ new Vue({
       registrasiUrl: REGISTRASI_URL,
       tab: 'dokumen', tabSiap: false, kegiatan: [], bukaKeg: '', kegFilter: 'semua', tugasInput: '', editT: { id: '', judul: '' }, sekarang: Date.now(),
       kegForm: { open: false, busy: false, id: null, nama: '', keterangan: '', deadline: '', tugas: '', error: '' },
-      q: '', kategori: '', status: 'semua', toast: '', toastTipe: '', toastTimer: null, bukaId: '', menuOpen: false, anim: true, salinId: '', salinTimer: null, kegView: prefTersimpan('dp_keg_view', ['daftar', 'kalender'], 'daftar'), privView: prefTersimpan('dp_priv_view', ['daftar', 'kalender'], 'daftar'), kegHari: '', privHari: '', kegFull: false, privFull: false, kegModal: false, privModal: false, bgJalan: 0, gantiPw: { open: false, wajib: false, lama: '', baru: '', ulang: '', lihat: false, error: '', busy: false }, resetPw: { open: false, u: null, pw: '', error: '', busy: false }, fontPx: 15, priv: [], privAntre: [], bukaPriv: '', privTugasInput: '', editPT: { id: '', judul: '' }, qPriv: '', privFilter: 'semua', halPriv: 1, perPriv: ukuranTersimpan('dp_per_priv'), privForm: { open: false, busy: false, id: null, nama: '', keterangan: '', deadline: '', tugas: '', error: '' }, rekapOpen: false, links: [], qLink: '', linkView: prefTersimpan('dp_link_view', ['grid', 'list'], 'grid'), linkUrut: prefTersimpan('dp_link_urut', ['populer', 'nama', 'nama-desc', 'terbaru'], 'populer'), klikBuf: {}, klikTimer: null, halLink: 1, perLink: ukuranTersimpan('dp_per_link'), linkForm: { open: false, busy: false, id: null, judul: '', url: '', keterangan: '', error: '' }, lihatPw: false, lupa: { open: false, email: '', busy: false, error: '', pesan: '' }, kegAntre: [], hal: 1, perHal: ukuranTersimpan('dp_per_dok'), halKeg: 1, perKeg: ukuranTersimpan('dp_per_keg'), qKeg: '', antrean: [], aktifKirim: 0, segarTimer: null, antreTimer: null, peringatIdb: false,
+      q: '', kategori: '', status: 'semua', toast: '', toastTipe: '', toastTimer: null, bukaId: '', menuOpen: false, anim: true, tema: 'biru', temaDaftar: [{ v: 'biru', n: 'Biru', a: '#2457d6', b: '#5b3fd6' }, { v: 'zamrud', n: 'Zamrud', a: '#0f766e', b: '#15803d' }, { v: 'ungu', n: 'Ungu', a: '#6d28d9', b: '#c026d3' }, { v: 'jingga', n: 'Jingga', a: '#ea580c', b: '#db2777' }, { v: 'mawar', n: 'Mawar', a: '#be185d', b: '#7c3aed' }], salinId: '', salinTimer: null, kegView: prefTersimpan('dp_keg_view', ['daftar', 'kalender'], 'daftar'), privView: prefTersimpan('dp_priv_view', ['daftar', 'kalender'], 'daftar'), kegHari: '', privHari: '', kegFull: false, privFull: false, kegModal: false, privModal: false, bgJalan: 0, gantiPw: { open: false, wajib: false, lama: '', baru: '', ulang: '', lihat: false, error: '', busy: false }, resetPw: { open: false, u: null, pw: '', error: '', busy: false }, fontPx: 15, priv: [], privAntre: [], bukaPriv: '', privTugasInput: '', editPT: { id: '', judul: '' }, qPriv: '', privFilter: 'semua', halPriv: 1, perPriv: ukuranTersimpan('dp_per_priv'), privForm: { open: false, busy: false, id: null, nama: '', keterangan: '', deadline: '', tugas: '', error: '' }, rekapOpen: false, links: [], qLink: '', linkView: prefTersimpan('dp_link_view', ['grid', 'list'], 'grid'), linkUrut: prefTersimpan('dp_link_urut', ['populer', 'nama', 'nama-desc', 'terbaru'], 'populer'), klikBuf: {}, klikTimer: null, halLink: 1, perLink: ukuranTersimpan('dp_per_link'), linkForm: { open: false, busy: false, id: null, judul: '', url: '', keterangan: '', error: '' }, lihatPw: false, lupa: { open: false, email: '', busy: false, error: '', pesan: '' }, kegAntre: [], hal: 1, perHal: ukuranTersimpan('dp_per_dok'), halKeg: 1, perKeg: ukuranTersimpan('dp_per_keg'), qKeg: '', antrean: [], aktifKirim: 0, segarTimer: null, antreTimer: null, peringatIdb: false,
       pv: { open: false, loading: false, error: '', url: '', jenis: '', nama: '', file: '' },
       up: { open: false, doc: null, nama: '', items: [], busy: false, progress: 0, ke: 0, error: '' },
       docForm: { open: false, busy: false, idBaru: '', id: null, nama: '', kategori: '', keterangan: '', wajib: true, error: '' },
@@ -2318,6 +2342,7 @@ new Vue({
     var fs0 = parseFloat(this.ls('get', 'dp_fs')); if (fs0 && fs0 < 5) fs0 = Math.round(fs0 * 15);          // nilai skala versi lama
     if (fs0 >= 10 && fs0 <= 32) { this.fontPx = Math.round(fs0); this.terapkanFont(true); }
     if (this.ls('get', 'dp_anim') === '0') this.anim = false;
+    this.pilihTema(this.ls('get', 'dp_tema') || 'biru');
     this.terapkanAnim();
     this.$watch('tab', this.tutupKalFull);
     var self = this;
@@ -3567,6 +3592,12 @@ new Vue({
     idSementara: function () { return 'tmp' + Date.now() + Math.random().toString(36).slice(2, 7); },
     /* Ukuran huruf: preferensi per perangkat, disimpan di localStorage. */
     tunda: function (i) { return Math.min(i, 8) * 45 + 'ms'; },
+    pilihTema: function (v) {
+      if (!this.temaDaftar.some(function (t) { return t.v === v; })) v = 'biru';
+      this.tema = v;
+      if (v === 'biru') document.documentElement.removeAttribute('data-tema'); else document.documentElement.setAttribute('data-tema', v);
+      this.ls('set', 'dp_tema', v);
+    },
     terapkanAnim: function () {
       document.body.classList.toggle('noanim', !this.anim);
       this.ls('set', 'dp_anim', this.anim ? '1' : '0');
