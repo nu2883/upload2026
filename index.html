@@ -413,7 +413,7 @@
   .kdaftar.hariModal{position:fixed;inset:0;z-index:55;background:rgba(15,23,42,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);overflow:auto;padding:5vh 12px 60px;animation:fade .18s ease-out}
   .kdaftar.hariModal>*{max-width:780px;margin-left:auto;margin-right:auto}
   .kdaftar.hariModal>.kw,.kdaftar.hariModal>.card{width:100%}
-  .kmhead{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:12px 14px;margin-bottom:12px;position:sticky;top:0;z-index:3;box-shadow:0 8px 28px rgba(16,24,40,.22);animation:sheetin .28s cubic-bezier(.2,.8,.3,1)}
+  .kmhead{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:12px 14px;margin-bottom:12px;position:sticky;top:var(--lh,0px);z-index:3;box-shadow:0 8px 28px rgba(16,24,40,.22);animation:sheetin .28s cubic-bezier(.2,.8,.3,1)}
   .kmtgl{flex:none;width:52px;border-radius:12px;overflow:hidden;text-align:center;border:1px solid var(--line);background:#fff}
   .kmb{display:block;background:var(--pri);color:#fff;font-size:10px;font-weight:700;letter-spacing:.08em;padding:2px 0}
   .kmd{display:block;font-size:22px;font-weight:800;line-height:1.25}
@@ -476,13 +476,21 @@
 .bellw{position:relative;margin-right:6px}
 .bell{position:relative;border:1px solid var(--line);background:#fff;border-radius:999px;width:38px;height:38px;cursor:pointer;font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center}
 .bell:hover{background:#f3f5fa}
-.bell .bn{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:99px;background:#ef4444;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 4px;border:2px solid #fff;box-sizing:content-box}
-.bell.ring{border-color:#f59e0b;background:#fff6d1}
-.bell.ring .bik{display:inline-block;transform-origin:50% 10%;animation:pjgoyang 3.5s ease-in-out infinite}
+.bell .bn{position:absolute;bottom:-5px;right:-6px;min-width:13px;height:13px;border-radius:99px;background:#ef4444;color:#fff;font-size:9px;line-height:1;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 3px;border:1.5px solid #fff;box-sizing:content-box;pointer-events:none}
+.bell.nyala{border-color:#f59e0b;background:#fff6d1}
+.bell.nyala .bik{display:inline-block;transform-origin:50% 10%;animation:pjgoyang 3.5s ease-in-out infinite}
 .bdrop{position:absolute;right:0;top:46px;z-index:60;width:min(340px,86vw);max-height:70vh;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 40px rgba(20,30,60,.22);padding:10px 12px 12px}
 .bdrop .bh{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
 .bdrop .bkos{padding:10px 2px}
 .bdrop .bi2{background:linear-gradient(90deg,#fff6d1,#fff);border:1px solid #f5d98a}
+.lengket{position:sticky;top:0;z-index:40;background:var(--bg);margin:0 -16px 14px;padding:10px 16px 0;box-shadow:0 0 0 rgba(16,24,40,0);transition:box-shadow .2s,padding .2s}
+.lengket header.top{margin-bottom:8px}
+.lengket .tabs{margin-bottom:0}
+.lengket.ringkas{box-shadow:0 6px 16px rgba(16,24,40,.12);padding-top:6px}
+.lengket.ringkas header.top{margin-bottom:4px;flex-wrap:nowrap;align-items:center}
+.lengket.ringkas h1{font-size:16px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55vw}
+.lengket.ringkas header.top .muted{display:none}
+@media(max-width:560px){.lengket{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}}
 </style>
 </head>
 <body>
@@ -557,6 +565,7 @@
   <!-- ============ TAMPILAN UTAMA ============ -->
   <div class="wrap" v-else>
     <div class="demobar" v-if="tenant && tenant.id==='DEMO'"><span><b>Mode demo</b> · data contoh, tidak tersimpan. Muat ulang untuk mengulang.</span><button class="linkbtn" @click="keluarDemo">Keluar dari demo</button></div>
+    <div class="lengket" :class="{ringkas: gulir}">
     <header class="top">
       <div>
         <h1>{{ tenant.nama }}</h1>
@@ -566,7 +575,7 @@
         <button class="btn ghost sm" v-if="tampilGanti" @click="gantiId">Ganti ID</button>
         <button class="btn ghost sm" v-if="tampilLoginAdmin" @click="bukaLoginAdmin">Login</button>
         <div class="pmenu bellw" v-if="user">
-          <button class="bell" :class="{ring: lonceng.some(function (x) { return x.baru; })}" @click.stop="bukaLonceng" :title="lonceng.length ? lonceng.length + ' tugas untukmu' : 'Notifikasi'" aria-label="Notifikasi">
+          <button class="bell" :class="{nyala: lonceng.some(function (x) { return x.baru; })}" @click.stop="bukaLonceng" :title="lonceng.length ? lonceng.length + ' tugas untukmu' : 'Notifikasi'" aria-label="Notifikasi">
             <svg class="bik" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="bn" v-if="lonceng.length">{{ lonceng.length > 9 ? '9+' : lonceng.length }}</span>
           </button>
           <div class="bback" v-if="bellOpen" @click="bellOpen=false"></div>
@@ -616,6 +625,7 @@
 
     <div class="tabs">
       <button class="tab" :class="{on: tab===t.v}" v-for="t in tabs" :key="t.v" @click="bukaTab(t.v)"><span class="tl">{{ t.t }}</span><span class="ts">{{ t.s || t.t }}</span><span class="tbadge" v-if="t.n">{{ t.n }}</span></button>
+    </div>
     </div>
 
     <div class="card empty" v-if="loadError">
@@ -1948,7 +1958,7 @@ new Vue({
       up: { open: false, doc: null, nama: '', items: [], busy: false, progress: 0, ke: 0, error: '' },
       docForm: { open: false, busy: false, idBaru: '', id: null, nama: '', kategori: '', keterangan: '', wajib: true, error: '' },
       userForm: { busy: false, nama: '', username: '', password: '', role: 'anggota', error: '' },
-      orang: [], saya: '', pjBaru: {}, bellOpen: false, outbox: [],
+      orang: [], saya: '', pjBaru: {}, bellOpen: false, outbox: [], gulir: false,
       kantorSet: { utama: '', owner: '', namaUtama: '', list: [] },
       gab: { data: {}, memuat: false, ts: 0 },
       gabKantor: '', gabFilter: 'semua', qGab: '', gabView: 'daftar', gabHari: '', gabModal: false, gabFull: false, gabBuka: '', gabBatas: 40,
@@ -2281,6 +2291,14 @@ new Vue({
     privFilter: function () { this.halPriv = 1; },
     kegFilter: function () { this.halKeg = 1; }
   },
+  updated: function () {
+    var el = document.querySelector('.lengket');
+    if (!el || this._roEl === el || typeof ResizeObserver === 'undefined') return;
+    this._roEl = el;
+    if (this._ro) this._ro.disconnect();
+    this._ro = new ResizeObserver(function () { document.documentElement.style.setProperty('--lh', el.offsetHeight + 'px'); });
+    this._ro.observe(el);
+  },
   mounted: function () {
     var fs0 = parseFloat(this.ls('get', 'dp_fs')); if (fs0 && fs0 < 5) fs0 = Math.round(fs0 * 15);          // nilai skala versi lama
     if (fs0 >= 10 && fs0 <= 32) { this.fontPx = Math.round(fs0); this.terapkanFont(true); }
@@ -2290,6 +2308,15 @@ new Vue({
     var self = this;
     this.$watch(function () { return [self.kegFull, self.privFull, self.kegModal, self.privModal, self.gabFull, self.gabModal].join(); }, this.kunciLayar);
     hidupkan();
+    this._gulirT = 0;
+    this._gulir = function () {
+      var self = this; if (this._gulirT) return;
+      this._gulirT = setTimeout(function () {
+        self._gulirT = 0; var g = (window.pageYOffset || document.documentElement.scrollTop || 0) > 40;
+        if (g !== self.gulir) self.gulir = g;
+      }, 60);
+    }.bind(this);
+    window.addEventListener('scroll', this._gulir, { passive: true });
     document.addEventListener('keydown', this.tekanKey);
     document.addEventListener('click', function () { selfM.menuOpen = false; });
     window.addEventListener('beforeunload', this.sebelumTutup);
