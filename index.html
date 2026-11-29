@@ -491,6 +491,13 @@
 .lengket.ringkas h1{font-size:16px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55vw}
 .lengket.ringkas header.top .muted{display:none}
 @media(max-width:560px){.lengket{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}}
+.bt{text-align:center;font-weight:700;font-size:15.5px;line-height:1.35;margin:10px 0 4px;color:#1e2a4a}
+.bs{text-align:center;color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 12px}
+.bchips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
+.bc{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;padding:8px 10px;border-radius:12px;line-height:1.2}
+.bc i{font-style:normal;font-size:15px}
+.bc.c1{background:#e8f0ff;color:#1e40af}.bc.c2{background:#fff1e0;color:#9a4a00}.bc.c3{background:#fff6d1;color:#7a5200}.bc.c4{background:#e4f8ec;color:#146c3a}
+.gid{margin-top:14px;padding-top:14px;border-top:1px solid #e8ecf6}
 </style>
 </head>
 <body>
@@ -505,7 +512,15 @@
 
       <template v-if="!lupa.open">
         <h1 class="gt">Portal Dokumen</h1>
-        <p class="gs">Masukkan ID_APP dari admin untuk membuka daftar dokumen dan kegiatan.</p>
+        <p class="bt">Semua pekerjaan kantor, terpantau dalam satu tempat.</p>
+        <p class="bs">Dokumen tersimpan. Tugas terbagi. Deadline terpantau. Progres terlihat.</p>
+        <div class="bchips">
+          <span class="bc c1"><i>&#128196;</i>Dokumen tertata</span>
+          <span class="bc c2"><i>&#9200;</i>Deadline terpantau</span>
+          <span class="bc c3"><i>&#128204;</i>Tugas terbagi</span>
+          <span class="bc c4"><i>&#128200;</i>Progres terukur</span>
+        </div>
+        <p class="gs gid">Masukkan ID_APP dari admin untuk membuka daftar dokumen dan kegiatan.</p>
         <label for="idapp">ID_APP</label>
         <input id="idapp" class="idinput" type="text" v-model.trim="idInput" placeholder="contoh: K7M3QZ" @keyup.enter="masuk" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="10">
         <div class="notice bad" v-if="error">{{ error }}</div>
