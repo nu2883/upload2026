@@ -521,12 +521,203 @@ html[data-tema=mawar]{--pri:#be185d;--pri-d:#9d174d;--g1:#be185d;--g2:#7c3aed;--
 .kact{display:flex;gap:8px;margin-left:auto}
 .krow:first-child{margin-top:12px}
 @media(max-width:480px){.kact{width:100%}.kact .btn{flex:1}}
+body.sld-on{overflow:hidden}
+.pres-btn{background:linear-gradient(135deg,var(--g1),var(--g2));border:0;color:#fff}
+.sld{position:fixed;inset:0;z-index:500;color:#fff;display:flex;flex-direction:column;font-family:inherit;user-select:none}
+.sld-bg{position:absolute;inset:0;background:radial-gradient(1200px 700px at 85% -10%,rgba(255,255,255,.16),transparent),linear-gradient(135deg,var(--g1),var(--g2));z-index:-1}
+.sld-x{position:absolute;top:14px;right:14px;z-index:3;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:18px;cursor:pointer;backdrop-filter:blur(4px)}
+.sld-x:hover{background:rgba(255,255,255,.32)}
+.sld-main{flex:1;display:flex;align-items:center;justify-content:center;padding:clamp(18px,5vmin,64px) clamp(18px,7vw,110px);overflow:hidden;cursor:pointer}
+.sl{width:100%;max-width:1100px;max-height:100%;overflow:auto}
+.sl::-webkit-scrollbar{display:none}
+.sl-eyebrow{font-size:clamp(11px,1.6vmin,16px);font-weight:800;letter-spacing:2.5px;opacity:.78;margin-bottom:clamp(8px,1.8vmin,18px)}
+.sl-h{font-size:clamp(28px,7.2vmin,76px);line-height:1.08;font-weight:800;letter-spacing:-1px;margin:0 0 clamp(10px,2vmin,22px)}
+.sl-h.sm{font-size:clamp(24px,5.4vmin,52px)}
+.sl-h small{font-weight:600;opacity:.7;font-size:.55em}
+.sl-p{font-size:clamp(15px,2.8vmin,28px);opacity:.88;line-height:1.4;margin:0 0 clamp(12px,2.4vmin,26px);max-width:34em}
+.sl-judul{display:flex;align-items:center;justify-content:space-between;gap:clamp(18px,5vw,70px);flex-wrap:wrap}
+.sl-txt{flex:1;min-width:min(100%,320px)}
+.sl-chips{display:flex;gap:10px;flex-wrap:wrap}
+.sl-chip{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);padding:clamp(6px,1.2vmin,12px) clamp(12px,2vmin,22px);border-radius:99px;font-weight:700;font-size:clamp(13px,2.4vmin,24px)}
+.sl-chip.strong{background:#fff;color:var(--pri);border-color:#fff}
+.sl-ring{position:relative;width:clamp(150px,34vmin,360px);aspect-ratio:1;flex:none;margin:0 auto}
+.sl-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.sl-ring circle{fill:none;stroke-width:12;stroke-linecap:round}
+.sl-ring .rb{stroke:rgba(255,255,255,.22)}
+.sl-ring .rf{stroke:#fde68a;stroke-dasharray:364.4;transition:stroke-dashoffset 1.1s cubic-bezier(.2,.8,.2,1)}
+.sl-rn{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.sl-rn b{font-size:clamp(34px,9vmin,92px);line-height:1;font-weight:800}
+.sl-rn span{font-size:clamp(11px,2vmin,20px);opacity:.85;margin-top:4px}
+.sl-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:clamp(10px,2vmin,22px);margin:clamp(10px,3vmin,30px) 0}
+.sl-tile{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:clamp(14px,3vmin,32px);display:flex;flex-direction:column;gap:6px}
+.sl-tile b{font-size:clamp(34px,8.5vmin,86px);line-height:1;font-weight:800}
+.sl-tile b.kecil{font-size:clamp(22px,5vmin,48px);line-height:1.15}
+.sl-tile span{font-size:clamp(12px,2.3vmin,22px);opacity:.85;font-weight:600}
+.sl-tile.ok{background:rgba(134,239,172,.25);border-color:rgba(134,239,172,.5)}
+.sl-tile.warn{background:rgba(253,230,138,.22);border-color:rgba(253,230,138,.5)}
+.sl-tile.bad{background:rgba(248,113,113,.35);border-color:rgba(254,202,202,.6)}
+.sl-bar{height:clamp(10px,2vmin,18px);background:rgba(255,255,255,.22);border-radius:99px;overflow:hidden}
+.sl-bar i{display:block;height:100%;background:#fde68a;border-radius:99px;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.sl-list{list-style:none;margin:clamp(6px,1.6vmin,16px) 0 0;padding:0;display:flex;flex-direction:column;gap:clamp(8px,1.6vmin,16px)}
+.sl-list li{display:flex;align-items:center;gap:clamp(10px,2vmin,20px);background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:clamp(10px,2vmin,20px) clamp(12px,2.4vmin,26px)}
+.sl-list li.done{opacity:.8}
+.sl-list li.done .sl-lt span{text-decoration:line-through;text-decoration-thickness:2px}
+.sl-cb{flex:none;width:clamp(26px,4.6vmin,46px);height:clamp(26px,4.6vmin,46px);border-radius:50%;border:3px solid rgba(255,255,255,.7);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:clamp(14px,2.6vmin,26px)}
+.sl-list li.done .sl-cb{background:#86efac;border-color:#86efac;color:#064e2b}
+.sl-cb.n{background:#fde68a;border-color:#fde68a;color:#3b2400}
+.sl-lt{flex:1;min-width:0}
+.sl-lt span{display:block;font-size:clamp(15px,3vmin,30px);font-weight:700;line-height:1.25}
+.sl-lt small{display:block;font-size:clamp(11px,1.9vmin,18px);opacity:.8;margin-top:2px}
+.sl-pj{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.sl-pj span{background:rgba(255,255,255,.22);border-radius:99px;padding:3px 12px;font-weight:700;font-size:clamp(11px,2vmin,19px);white-space:nowrap}
+.sl-pj span.me{background:linear-gradient(90deg,#f59e0b,#fde047);color:#3b2400}
+.sl-list.kecil .sl-lt span{font-size:clamp(16px,3.2vmin,32px)}
+.sld-bar{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,22px);padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.25))}
+.sld-n{width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:28px;line-height:1;cursor:pointer}
+.sld-n:hover:not(:disabled){background:rgba(255,255,255,.36)}
+.sld-n:disabled{opacity:.3;cursor:default}
+.sld-dots{display:flex;gap:7px;align-items:center;max-width:50vw;flex-wrap:wrap;justify-content:center}
+.sld-dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer;transition:all .25s}
+.sld-dots i.on{background:#fff;width:26px;border-radius:99px}
+.sld-c{font-size:13px;font-weight:700;opacity:.85;min-width:48px;text-align:center}
+.sl-maju-enter-active,.sl-maju-leave-active,.sl-mundur-enter-active,.sl-mundur-leave-active{transition:opacity .28s ease,transform .28s ease}
+.sl-maju-enter{opacity:0;transform:translateX(60px)}.sl-maju-leave-to{opacity:0;transform:translateX(-60px)}
+.sl-mundur-enter{opacity:0;transform:translateX(-60px)}.sl-mundur-leave-to{opacity:0;transform:translateX(60px)}
+body.noanim .sl-maju-enter-active,body.noanim .sl-maju-leave-active,body.noanim .sl-mundur-enter-active,body.noanim .sl-mundur-leave-active,body.noanim .sl-ring .rf,body.noanim .sl-bar i{transition:none!important}
+.sld-m{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.16);color:#fff;border-radius:99px;padding:9px 18px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit}
+.sld-m:hover{background:rgba(255,255,255,.3)}
+.sl-satu{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(18px,4vw,56px);align-items:center}
+.ss-kiri .sl-h.sm{font-size:clamp(24px,5.4vmin,56px)}
+.ss-ket{font-size:clamp(13px,2.2vmin,22px)!important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ss-ring{display:flex;align-items:center;gap:clamp(14px,3vw,34px);margin-top:clamp(14px,3vmin,32px)}
+.ss-ring .sl-ring{width:clamp(110px,24vmin,230px);margin:0}
+.ss-ring .sl-rn b{font-size:clamp(26px,6vmin,58px)}
+.ss-stat{display:flex;flex-direction:column;gap:clamp(8px,2vmin,18px)}
+.ss-stat div{display:flex;align-items:baseline;gap:8px}
+.ss-stat b{font-size:clamp(28px,6.5vmin,64px);line-height:1;font-weight:800}
+.ss-stat span{font-size:clamp(12px,2.2vmin,22px);opacity:.85;font-weight:600}
+.ss-kanan{max-height:calc(100vh - 170px);overflow:auto}
+.ss-kanan::-webkit-scrollbar{display:none}
+.sl-satu.r1 .sl-list li{padding-top:clamp(7px,1.5vmin,14px);padding-bottom:clamp(7px,1.5vmin,14px)}
+.sl-satu.r1 .sl-lt span{font-size:clamp(14px,2.6vmin,26px)}
+.sl-satu.r2 .sl-list{gap:6px}.sl-satu.r2 .sl-list li{padding:7px 14px;border-radius:14px}
+.sl-satu.r2 .sl-lt span{font-size:clamp(13px,2.2vmin,21px)}.sl-satu.r2 .sl-cb{width:clamp(22px,3.6vmin,34px);height:clamp(22px,3.6vmin,34px);border-width:2.5px}
+.sl-satu.r2 .sl-lt small{display:none}.sl-satu.r2 .sl-pj span{font-size:clamp(10px,1.7vmin,15px);padding:2px 9px}
+.sl-satu.r3{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+.sl-satu.r3 .sl-list{display:grid;grid-template-columns:1fr 1fr;gap:6px}.sl-satu.r3 .sl-list li{padding:6px 12px;border-radius:12px;gap:9px}
+.sl-satu.r3 .sl-lt span{font-size:clamp(12px,1.9vmin,18px)}.sl-satu.r3 .sl-cb{width:24px;height:24px;border-width:2px;font-size:13px}
+.sl-satu.r3 .sl-lt small{display:none}.sl-satu.r3 .sl-pj{display:none}
+@media(max-width:760px){.sl-satu,.sl-satu.r3{grid-template-columns:1fr}.ss-kanan{max-height:none}.sl{overflow:auto}.sl-satu.r3 .sl-list{grid-template-columns:1fr}.ss-ring .sl-ring{width:110px}}
+@media print{.sld{display:none}}
 </style>
 </head>
 <body>
 <div id="app" v-cloak>
 
   <div class="busybar" v-if="sibuk>0">Memproses...</div>
+
+  <!-- ============ MODE PRESENTASI (layar penuh) ============ -->
+  <div class="sld" v-if="sld.open && slideK" role="dialog" aria-label="Mode presentasi" @touchstart.passive="slideTouch($event, 0)" @touchend.passive="slideTouch($event, 1)">
+    <div class="sld-bg"></div>
+    <button class="sld-x" @click="tutupPresentasi" aria-label="Tutup presentasi" title="Tutup (Esc)">&#10005;</button>
+    <div class="sld-main" @click="slideKlik($event)">
+      <transition :name="sld.arah > 0 ? 'sl-maju' : 'sl-mundur'" mode="out-in">
+        <div class="sl" :key="sld.i" v-if="slideIni">
+          <template v-if="slideIni.t==='satu'">
+            <div class="sl-satu" :class="slideIni.rapat">
+              <div class="ss-kiri">
+                <div class="sl-eyebrow">{{ slideK.kantorNama ? slideK.kantorNama + ' · ' : '' }}KEGIATAN</div>
+                <h2 class="sl-h sm">{{ slideK.nama }}</h2>
+                <p class="sl-p ss-ket" v-if="slideK.keterangan">{{ slideK.keterangan }}</p>
+                <div class="sl-chips">
+                  <span class="sl-chip" v-if="slideK.deadline">&#128197; {{ tglDl(slideK.deadline) }}</span>
+                  <span class="sl-chip strong">{{ slideK.selesai ? 'Selesai' : slideK.v.label }}</span>
+                </div>
+                <div class="ss-ring" v-if="slideK.tugas.length">
+                  <div class="sl-ring">
+                    <svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="58" class="rb"/><circle cx="70" cy="70" r="58" class="rf" :style="{strokeDashoffset: 364.4 * (1 - (slideMuncul ? slideK.persen : 0) / 100)}"/></svg>
+                    <div class="sl-rn"><b>{{ slideK.persen }}%</b><span>progres</span></div>
+                  </div>
+                  <div class="ss-stat"><div><b>{{ slideK.selesaiN }}</b><span>selesai</span></div><div><b>{{ slideK.tugas.length - slideK.selesaiN }}</b><span>belum</span></div></div>
+                </div>
+              </div>
+              <div class="ss-kanan" v-if="slideK.tugas.length">
+                <ul class="sl-list ss-list">
+                  <li v-for="tg in slideIni.belum.concat(slideIni.sudah)" :key="tg.id" :class="{done: tg.selesai}">
+                    <i class="sl-cb">{{ tg.selesai ? '✓' : '' }}</i>
+                    <div class="sl-lt"><span>{{ tg.judul }}</span>
+                      <small v-if="tg.selesai && (tg.oleh || tg.tgl)">oleh {{ tg.oleh || '-' }}{{ tg.tgl ? ' · ' + tglJam(tg.tgl) : '' }}</small></div>
+                    <div class="sl-pj" v-if="tg.pj && tg.pj.length"><span v-for="h in tg.pj" :key="h" :class="{me: h === slideSaya}">{{ h === slideSaya ? '✦ Kamu' : '@' + slidePjNama(h) }}</span></div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </template>
+          <template v-else-if="slideIni.t==='judul'">
+            <div class="sl-judul">
+              <div class="sl-txt">
+                <div class="sl-eyebrow">{{ slideK.kantorNama ? slideK.kantorNama + ' · ' : '' }}KEGIATAN</div>
+                <h2 class="sl-h">{{ slideK.nama }}</h2>
+                <p class="sl-p" v-if="slideK.keterangan">{{ slideK.keterangan }}</p>
+                <div class="sl-chips">
+                  <span class="sl-chip" v-if="slideK.deadline">&#128197; {{ tglDl(slideK.deadline) }}</span>
+                  <span class="sl-chip strong">{{ slideK.v.label }}</span>
+                </div>
+              </div>
+              <div class="sl-ring" v-if="slideK.tugas.length">
+                <svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="58" class="rb"/><circle cx="70" cy="70" r="58" class="rf" :style="{strokeDashoffset: 364.4 * (1 - (slideMuncul ? slideK.persen : 0) / 100)}"/></svg>
+                <div class="sl-rn"><b>{{ slideK.persen }}%</b><span>{{ slideK.selesaiN }}/{{ slideK.tugas.length }} tugas</span></div>
+              </div>
+            </div>
+          </template>
+          <template v-else-if="slideIni.t==='ringkas'">
+            <div class="sl-eyebrow">RINGKASAN</div>
+            <h2 class="sl-h sm">{{ slideK.nama }}</h2>
+            <div class="sl-tiles">
+              <div class="sl-tile"><b>{{ slideK.persen }}%</b><span>Progres</span></div>
+              <div class="sl-tile ok"><b>{{ slideK.selesaiN }}</b><span>Tugas selesai</span></div>
+              <div class="sl-tile warn"><b>{{ slideK.tugas.length - slideK.selesaiN }}</b><span>Belum selesai</span></div>
+              <div class="sl-tile" :class="{bad: slideK.hari !== null && slideK.hari < 0 && !slideK.selesai}"><b class="kecil">{{ slideK.selesai ? 'Selesai' : slideK.v.label }}</b><span>Deadline</span></div>
+            </div>
+            <div class="sl-bar"><i :style="{width: (slideMuncul ? slideK.persen : 0) + '%'}"></i></div>
+          </template>
+          <template v-else-if="slideIni.t==='tugas'">
+            <div class="sl-eyebrow">{{ slideIni.selesai ? 'SUDAH SELESAI' : 'MASIH BERJALAN' }} · {{ slideIni.total }} TUGAS</div>
+            <h2 class="sl-h sm">{{ slideIni.selesai ? 'Sudah diselesaikan' : 'Yang sedang dikerjakan' }}<small v-if="slideIni.hal > 1 || slideIni.jml > 1"> ({{ slideIni.hal }}/{{ slideIni.jml }})</small></h2>
+            <ul class="sl-list">
+              <li v-for="tg in slideIni.items" :key="tg.id" :class="{done: tg.selesai}">
+                <i class="sl-cb">{{ tg.selesai ? '✓' : '' }}</i>
+                <div class="sl-lt"><span>{{ tg.judul }}</span>
+                  <small v-if="tg.selesai && (tg.oleh || tg.tgl)">oleh {{ tg.oleh || '-' }}{{ tg.tgl ? ' · ' + tglJam(tg.tgl) : '' }}</small></div>
+                <div class="sl-pj" v-if="tg.pj && tg.pj.length"><span v-for="h in tg.pj" :key="h" :class="{me: h === slideSaya}">{{ h === slideSaya ? '✦ Kamu' : '@' + slidePjNama(h) }}</span></div>
+              </li>
+            </ul>
+          </template>
+          <template v-else-if="slideIni.t==='tutup'">
+            <div class="sl-eyebrow">{{ slideIni.semua ? 'SELESAI' : 'TINDAK LANJUT' }}</div>
+            <h2 class="sl-h sm" v-if="slideIni.semua">Semua tugas sudah selesai &#127881;</h2>
+            <template v-else>
+              <h2 class="sl-h sm">Masih perlu dikerjakan</h2>
+              <ul class="sl-list kecil">
+                <li v-for="r in slideIni.baris" :key="r.n"><i class="sl-cb n">{{ r.jml }}</i><div class="sl-lt"><span>{{ r.n }}</span><small>tugas belum selesai</small></div></li>
+              </ul>
+            </template>
+            <p class="sl-p" v-if="slideK.selesai || slideIni.semua">Terima kasih.</p>
+          </template>
+        </div>
+      </transition>
+    </div>
+    <div class="sld-bar">
+      <template v-if="sld.mode==='rinci'">
+        <button class="sld-n" @click="slideNav(-1)" :disabled="sld.i<=0" aria-label="Sebelumnya">&#8249;</button>
+        <div class="sld-dots"><i v-for="(x, n) in slideList" :key="n" :class="{on: n===sld.i}" @click="slideKe(n)"></i></div>
+        <span class="sld-c">{{ sld.i + 1 }} / {{ slideList.length }}</span>
+        <button class="sld-n" @click="slideNav(1)" :disabled="sld.i>=slideList.length-1" aria-label="Berikutnya">&#8250;</button>
+      </template>
+      <button class="sld-m" @click="slideMode(sld.mode==='satu' ? 'rinci' : 'satu')">{{ sld.mode==='satu' ? 'Lihat per slide' : 'Satu halaman' }}</button>
+    </div>
+  </div>
+
 
   <!-- ============ GERBANG: input ID_APP ============ -->
   <div class="center auth" v-if="screen==='gate'">
@@ -801,6 +992,7 @@ html[data-tema=mawar]{--pri:#be185d;--pri-d:#9d174d;--g1:#be185d;--g2:#7c3aed;--
             <div class="mbar" v-if="bisaKelola && !k.antre && !orang.length && /(^|\s)@$/.test(tugasInput)"><span class="muted">Daftar nama belum diterima dari Engine. Pastikan EngineUpload.gs terbaru sudah di-deploy sebagai versi baru, lalu muat ulang.</span></div>
             <div class="mbar" v-if="bisaKelola && !k.antre && saranMention(tugasInput).length"><button v-for="o in saranMention(tugasInput)" :key="o.h" @click="tugasInput = pasangMention(tugasInput, o.h)">@{{ o.h }}<small>{{ o.n }}</small></button></div>
             <div class="acts left" v-if="!k.antre">
+              <button class="btn sm pres-btn" @click="presentasi('keg', k.id)" title="Tampilkan sebagai slide layar penuh">&#9654; Presentasikan</button>
               <button class="btn ghost sm" v-if="bisaKelola" @click="bukaKegForm(k)">Edit kegiatan</button>
               <button class="btn danger sm" v-if="bisaKelola" @click="tanyaHapusKeg(k)">Hapus kegiatan</button>
               <button class="btn ghost sm salin-in" :class="{ok: salinId==='keg:'+k.id}" @click="salinKeg(k)" title="Salin ringkasan untuk ditempel"><ikon-salin :ok="salinId==='keg:'+k.id"></ikon-salin> <span class="stx">{{ salinId==='keg:'+k.id ? 'Tersalin' : 'Salin' }}</span></button>
@@ -904,6 +1096,7 @@ html[data-tema=mawar]{--pri:#be185d;--pri-d:#9d174d;--g1:#be185d;--g2:#7c3aed;--
               </div>
             </div>
             <div class="acts left">
+              <button class="btn sm pres-btn" @click="presentasi('gab', k.gid)" title="Tampilkan sebagai slide layar penuh">&#9654; Presentasikan</button>
               <button class="btn ghost sm" @click="bukaKantor(k.kantorId)">{{ k.kantorId === tenant.id ? 'Buka di tab Deadline' : 'Buka kantor ini' }}</button>
             </div>
           </div>
@@ -1074,6 +1267,7 @@ html[data-tema=mawar]{--pri:#be185d;--pri-d:#9d174d;--g1:#be185d;--g2:#7c3aed;--
               <button class="btn" @click="tambahPrivTugas(k)" :disabled="!privTugasInput">Tambah</button>
             </div>
             <div class="acts left" v-if="!k.antre">
+              <button class="btn sm pres-btn" @click="presentasi('priv', k.id)" title="Tampilkan sebagai slide layar penuh">&#9654; Presentasikan</button>
               <button class="btn ghost sm" @click="bukaPrivForm(k)">Edit kegiatan</button>
               <button class="btn danger sm" @click="tanyaHapusPriv(k)">Hapus kegiatan</button>
               <button class="btn ghost sm salin-in" :class="{ok: salinId==='priv:'+k.id}" @click="salinKeg(k, 'priv:')" title="Salin ringkasan untuk ditempel"><ikon-salin :ok="salinId==='priv:'+k.id"></ikon-salin> <span class="stx">{{ salinId==='priv:'+k.id ? 'Tersalin' : 'Salin' }}</span></button>
@@ -1997,7 +2191,7 @@ new Vue({
       up: { open: false, doc: null, nama: '', items: [], busy: false, progress: 0, ke: 0, error: '' },
       docForm: { open: false, busy: false, idBaru: '', id: null, nama: '', kategori: '', keterangan: '', wajib: true, error: '' },
       userForm: { busy: false, nama: '', username: '', password: '', role: 'anggota', error: '' },
-      orang: [], saya: '', pjBaru: {}, bellOpen: false, outbox: [], gulir: false,
+      orang: [], saya: '', pjBaru: {}, bellOpen: false, outbox: [], gulir: false, sld: { open: false, sumber: '', id: '', i: 0, arah: 1, x0: 0, y0: 0, mode: 'satu' }, slideMuncul: false,
       kantorSet: { utama: '', owner: '', namaUtama: '', list: [] },
       gab: { data: {}, memuat: false, ts: 0 },
       gabKantor: '', gabFilter: 'semua', qGab: '', gabView: 'daftar', gabHari: '', gabModal: false, gabFull: false, gabBuka: '', gabBatas: 40,
@@ -2259,6 +2453,33 @@ new Vue({
       if (ns || this.kegFilter === 'saya') o.splice(1, 0, { v: 'saya', t: '📌 Tugas saya', n: ns });
       return o;
     },
+    slideK: function () {
+      if (!this.sld.open) return null;
+      var id = this.sld.id, src = this.sld.sumber, arr = src === 'priv' ? this.privV : (src === 'gab' ? this.gabSemua : this.kegiatanV);
+      var k = arr.filter(function (x) { return (src === 'gab' ? x.gid : x.id) === id; })[0];
+      return k || null;
+    },
+    slideSaya: function () { var k = this.slideK; return !k ? '' : (k.kantorId && k.kantorId !== this.tenant.id ? (k.sayaK || '') : this.saya); },
+    slideList: function () {
+      var k = this.slideK, L = [];
+      if (!k) return L;
+      var tg = k.tugas || [], belum = tg.filter(function (x) { return !x.selesai; }), sudah = tg.filter(function (x) { return x.selesai; });
+      if (this.sld.mode === 'satu') return [{ t: 'satu', belum: belum, sudah: sudah, rapat: tg.length > 14 ? 'r3' : (tg.length > 8 ? 'r2' : (tg.length > 5 ? 'r1' : '')) }];
+      L.push({ t: 'judul' });
+      L.push({ t: 'ringkas' });
+      var bagi = function (arr, per, selesai) {
+        var jml = Math.max(1, Math.ceil(arr.length / per));
+        for (var h = 0; h < jml && arr.length; h++) L.push({ t: 'tugas', selesai: selesai, items: arr.slice(h * per, h * per + per), hal: h + 1, jml: jml, total: arr.length });
+      };
+      bagi(belum, 5, false); bagi(sudah, 5, true);
+      var per = {}, ada = 0;
+      belum.forEach(function (x) { var hs = (x.pj && x.pj.length) ? x.pj : ['']; hs.forEach(function (h) { per[h] = (per[h] || 0) + 1; ada++; }); });
+      var self = this, baris = Object.keys(per).map(function (h) { return { n: h ? self.slidePjNama(h) : 'Belum ada penanggung jawab', jml: per[h], h: h }; }).sort(function (a, b) { return b.jml - a.jml; }).slice(0, 6);
+      L.push({ t: 'tutup', semua: !belum.length, baris: baris });
+      if (!tg.length) return [{ t: 'judul' }, { t: 'ringkas' }];
+      return L;
+    },
+    slideIni: function () { return this.slideList[Math.min(this.sld.i, this.slideList.length - 1)] || null; },
     orangForm: function () {
       var kid = this.kegForm && this.kegForm.kantor;
       if (!kid || !this.tenant || kid === this.tenant.id) return this.orang;
@@ -2362,6 +2583,7 @@ new Vue({
       }, 60);
     }.bind(this);
     window.addEventListener('scroll', this._gulir, { passive: true });
+    document.addEventListener('fullscreenchange', function () { if (!document.fullscreenElement && this.sld.open) { this.sld.open = false; document.body.classList.remove('sld-on'); } }.bind(this));
     document.addEventListener('keydown', this.tekanKey);
     document.addEventListener('click', function () { selfM.menuOpen = false; });
     window.addEventListener('beforeunload', this.sebelumTutup);
@@ -3598,6 +3820,39 @@ new Vue({
     idSementara: function () { return 'tmp' + Date.now() + Math.random().toString(36).slice(2, 7); },
     /* Ukuran huruf: preferensi per perangkat, disimpan di localStorage. */
     tunda: function (i) { return Math.min(i, 8) * 45 + 'ms'; },
+    slidePjNama: function (h) { var k = this.slideK; return k && k.kantorId && k.kantorId !== this.tenant.id ? this.pjLabelGab(k, h) : this.pjNama(h); },
+    presentasi: function (sumber, id) {
+      this.sld = { open: true, sumber: sumber, id: id, i: 0, arah: 1, x0: 0, y0: 0, mode: this.ls('get', 'dp_sld_mode') === 'rinci' ? 'rinci' : 'satu' };
+      this.bellOpen = false; this.menuOpen = false; this.slideAnim();
+      try { var el = document.documentElement; if (el.requestFullscreen && !document.fullscreenElement) { var r = el.requestFullscreen(); if (r && r.catch) r.catch(function () {}); } } catch (e) {}
+      document.body.classList.add('sld-on');
+    },
+    tutupPresentasi: function () {
+      this.sld.open = false; document.body.classList.remove('sld-on');
+      try { if (document.fullscreenElement && document.exitFullscreen) { var r = document.exitFullscreen(); if (r && r.catch) r.catch(function () {}); } } catch (e) {}
+    },
+    slideMode: function (m) { this.sld.mode = m; this.sld.i = 0; this.sld.arah = 1; this.ls('set', 'dp_sld_mode', m); this.slideAnim(); },
+    slideAnim: function () { var self = this; this.slideMuncul = false; setTimeout(function () { self.slideMuncul = true; }, 350); },
+    slideKe: function (n) { var m = this.slideList.length; n = Math.max(0, Math.min(m - 1, n)); if (n === this.sld.i) return; this.sld.arah = n > this.sld.i ? 1 : -1; this.sld.i = n; this.slideAnim(); },
+    slideNav: function (d) { if (this.sld.mode === 'satu') return; this.slideKe(this.sld.i + d); },
+    slideKlik: function (e) {
+      if (e.target.closest && e.target.closest('button,a')) return;
+      var r = e.currentTarget.getBoundingClientRect(); this.slideNav(e.clientX - r.left < r.width * 0.3 ? -1 : 1);
+    },
+    slideTouch: function (e, akhir) {
+      var t = (e.changedTouches || e.touches || [])[0]; if (!t) return;
+      if (!akhir) { this.sld.x0 = t.clientX; this.sld.y0 = t.clientY; return; }
+      var dx = t.clientX - this.sld.x0, dy = t.clientY - this.sld.y0;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) { this.slideNav(dx < 0 ? 1 : -1); this._swipe = Date.now(); }
+    },
+    slideKey: function (e) {
+      var k = e.key;
+      if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ' || k === 'Enter') { e.preventDefault(); this.slideNav(1); }
+      else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); this.slideNav(-1); }
+      else if (k === 'Home') { e.preventDefault(); this.slideKe(0); }
+      else if (k === 'End') { e.preventDefault(); this.slideKe(this.slideList.length - 1); }
+      else if (k === 'Escape' || k === 'Esc') { this.tutupPresentasi(); }
+    },
     pilihTema: function (v) {
       if (!this.temaDaftar.some(function (t) { return t.v === v; })) v = 'biru';
       this.tema = v;
@@ -3702,6 +3957,7 @@ new Vue({
       });
     },
     tekanKey: function (e) {
+      if (this.sld.open) { this.slideKey(e); return; }
       if (e.key !== 'Escape' && e.key !== 'Esc') return;
       if (this.pv.open) { this.tutupPreview(); return; }
       if (this.gantiPw.open) { if (!this.gantiPw.wajib) this.gantiPw.open = false; return; }
