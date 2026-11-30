@@ -1537,7 +1537,7 @@ html[data-tema=mawar]{--pri:#be185d;--pri-d:#9d174d;--g1:#be185d;--g2:#7c3aed;--
       <template v-if="!kegForm.id">
         <label>Tugas <span class="opt">(satu tugas per baris, opsional)</span></label>
         <textarea rows="5" v-model="kegForm.tugas" placeholder="Kumpulkan data @budi&#10;Susun draf&#10;Review atasan&#10;Kirim (ketik @ untuk menugaskan)"></textarea>
-      <div class="mbar" v-if="saranMention(kegForm.tugas).length"><button v-for="o in saranMention(kegForm.tugas)" :key="o.h" @click="kegForm.tugas = pasangMention(kegForm.tugas, o.h)">@{{ o.h }}<small>{{ o.n }}</small></button></div>
+      <div class="mbar" v-if="saranMention(kegForm.tugas, orangForm).length"><button v-for="o in saranMention(kegForm.tugas, orangForm)" :key="o.h" @click="kegForm.tugas = pasangMention(kegForm.tugas, o.h)">@{{ o.h }}<small>{{ o.n }}</small></button></div>
       </template>
       <div class="err" v-if="kegForm.error">{{ kegForm.error }}</div>
       <div class="row">
@@ -2259,6 +2259,11 @@ new Vue({
       if (ns || this.kegFilter === 'saya') o.splice(1, 0, { v: 'saya', t: '📌 Tugas saya', n: ns });
       return o;
     },
+    orangForm: function () {
+      var kid = this.kegForm && this.kegForm.kantor;
+      if (!kid || !this.tenant || kid === this.tenant.id) return this.orang;
+      var d = this.gab.data[kid]; return (d && d.orang) || [];          // hanya orang dari kantor tujuan itu sendiri
+    },
     lonceng: function () {
       var self = this, out = [];
       var tambah = function (k, kid, kn, sy, baruMap) {
@@ -2461,11 +2466,12 @@ new Vue({
       });
       return { judul: judul.replace(/\s{2,}/g, ' ').trim(), pj: pj.slice(0, 5) };
     },
-    saranMention: function (teks) {
+    saranMention: function (teks, daftar) {
+      var orang = daftar || this.orang;
       var baris = String(teks || '').split(/\r?\n/).pop(), m = /(?:^|\s)@([a-z0-9._-]*)$/i.exec(baris);
-      if (!m || !this.orang.length) return [];
-      var awal = m[1].toLowerCase(), sudah = this.mentionDari(teks).pj;
-      return this.orang.filter(function (o) { return sudah.indexOf(o.h.toLowerCase()) < 0 && (o.h.toLowerCase().indexOf(awal) === 0 || o.n.toLowerCase().indexOf(awal) > -1); }).slice(0, 6);
+      if (!m || !orang.length) return [];
+      var awal = m[1].toLowerCase(), sudah = this.mentionDari(teks, orang).pj;
+      return orang.filter(function (o) { return sudah.indexOf(o.h.toLowerCase()) < 0 && (o.h.toLowerCase().indexOf(awal) === 0 || o.n.toLowerCase().indexOf(awal) > -1); }).slice(0, 6);
     },
     pasangMention: function (teks, h) { return String(teks).replace(/@([a-z0-9._-]*)$/i, '@' + h + ' '); },
     pjNama: function (h, orang) {
