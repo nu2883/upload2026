@@ -571,6 +571,7 @@ body.sld-on{overflow:hidden}
 .sl-pj{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 .sl-pj span{background:rgba(255,255,255,.22);border-radius:99px;padding:3px 12px;font-weight:700;font-size:clamp(11px,2vmin,19px);white-space:nowrap}
 .sl-pj span.me{background:linear-gradient(90deg,#f59e0b,#fde047);color:#3b2400}
+.sl-tj{font-size:clamp(12px,2.2vmin,22px)!important;opacity:.9!important;line-height:1.35}
 .sl-list.kecil .sl-lt span{font-size:clamp(16px,3.2vmin,32px)}
 .sld-bar{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,22px);padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.25))}
 .sld-n{width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:28px;line-height:1;cursor:pointer}
@@ -697,9 +698,9 @@ body.noanim .sl-maju-enter-active,body.noanim .sl-maju-leave-active,body.noanim 
             <div class="sl-eyebrow">{{ slideIni.semua ? 'SELESAI' : 'TINDAK LANJUT' }}</div>
             <h2 class="sl-h sm" v-if="slideIni.semua">Semua tugas sudah selesai &#127881;</h2>
             <template v-else>
-              <h2 class="sl-h sm">Masih perlu dikerjakan</h2>
+              <h2 class="sl-h sm">Siapa yang masih punya tugas?</h2>
               <ul class="sl-list kecil">
-                <li v-for="r in slideIni.baris" :key="r.n"><i class="sl-cb n">{{ r.jml }}</i><div class="sl-lt"><span>{{ r.n }}</span><small>tugas belum selesai</small></div></li>
+                <li v-for="r in slideIni.baris" :key="r.n"><i class="sl-cb n">{{ r.jml }}</i><div class="sl-lt"><span>{{ r.n }} · {{ r.jml }} tugas</span><small class="sl-tj">{{ r.jdl.slice(0, 4).join(', ') }}<template v-if="r.jdl.length > 4"> dan {{ r.jdl.length - 4 }} lainnya</template></small></div></li>
               </ul>
             </template>
             <p class="sl-p" v-if="slideK.selesai || slideIni.semua">Terima kasih.</p>
@@ -2472,9 +2473,9 @@ new Vue({
         for (var h = 0; h < jml && arr.length; h++) L.push({ t: 'tugas', selesai: selesai, items: arr.slice(h * per, h * per + per), hal: h + 1, jml: jml, total: arr.length });
       };
       bagi(belum, 5, false); bagi(sudah, 5, true);
-      var per = {}, ada = 0;
-      belum.forEach(function (x) { var hs = (x.pj && x.pj.length) ? x.pj : ['']; hs.forEach(function (h) { per[h] = (per[h] || 0) + 1; ada++; }); });
-      var self = this, baris = Object.keys(per).map(function (h) { return { n: h ? self.slidePjNama(h) : 'Belum ada penanggung jawab', jml: per[h], h: h }; }).sort(function (a, b) { return b.jml - a.jml; }).slice(0, 6);
+      var per = {}, ada = 0, jdl = {};
+      belum.forEach(function (x) { var hs = (x.pj && x.pj.length) ? x.pj : ['']; hs.forEach(function (h) { per[h] = (per[h] || 0) + 1; (jdl[h] = jdl[h] || []).push(x.judul); ada++; }); });
+      var self = this, baris = Object.keys(per).map(function (h) { return { n: h ? (h === self.slideSaya ? 'Kamu' : self.slidePjNama(h)) : 'Belum ada penanggung jawab', jml: per[h], h: h, jdl: jdl[h] }; }).sort(function (a, b) { return b.jml - a.jml; }).slice(0, 6);
       L.push({ t: 'tutup', semua: !belum.length, baris: baris });
       if (!tg.length) return [{ t: 'judul' }, { t: 'ringkas' }];
       return L;
