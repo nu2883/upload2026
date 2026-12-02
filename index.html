@@ -228,6 +228,8 @@
   .tt{flex:1;min-width:0;word-break:break-word}
   .tt input{padding:7px 10px;font-size:14px}
   .tm{font-size:12px;color:var(--muted)}
+  .trow .tt{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:1px}
+  .trow .tt .pjs{margin-top:0}.trow .tt .tm{flex-basis:100%}.trow .tt>input,.trow .tt>.mbar{flex:1 1 100%}
   .kdibuat{font-size:12px;color:var(--muted);margin-top:3px}
   .kh{cursor:pointer;padding:10px 14px;gap:12px}
   .ring,.ring svg{width:46px;height:46px}
@@ -972,7 +974,6 @@ body.noanim .sl-maju-enter-active,body.noanim .sl-maju-leave-active,body.noanim 
                   <span class="tj">{{ tg.judul }}</span>
                   <div class="pjs" v-if="tg.pj && tg.pj.length"><span class="pj" :class="{me: tg.pj[i2] === saya}" v-for="(h, i2) in tg.pj" :key="h"><b v-if="h===saya">&#10022;</b> {{ h===saya ? 'Untukmu' : '@' + pjNama(h) }}</span><span class="pjbaru" v-if="pjBaru[tg.id]">BARU</span></div>
                   <div class="tm" v-if="tg.selesai && (tg.oleh || tg.tgl)">Selesai{{ tg.oleh ? ' oleh ' + tg.oleh : '' }}{{ tg.tgl ? ' &middot; ' + tglJam(tg.tgl) : '' }}</div>
-                  <div class="tm" v-if="tg.pembuat && tg.pembuat !== k.pembuat">Ditambah oleh {{ tg.pembuat }}<template v-if="tg.dibuat"> &middot; {{ tglPendek(tg.dibuat) }}</template></div>
                 </div>
                 <div class="tt" v-else><input type="text" v-model.trim="editT.judul" maxlength="200" @keyup.enter="simpanEditT">
                   <div class="mbar" v-if="saranMention(editT.judul).length"><button v-for="o in saranMention(editT.judul)" :key="o.h" @click="editT.judul = pasangMention(editT.judul, o.h)">@{{ o.h }}<small>{{ o.n }}</small></button></div></div>
@@ -1097,7 +1098,6 @@ body.noanim .sl-maju-enter-active,body.noanim .sl-maju-leave-active,body.noanim 
                   <span class="tj">{{ tg.judul }}</span>
                   <div class="pjs" v-if="tg.pj && tg.pj.length"><span class="pj" :class="{me: h === k.sayaK}" v-for="h in tg.pj" :key="h"><b v-if="h===k.sayaK">&#10022;</b> {{ h===k.sayaK ? 'Untukmu' : '@' + pjLabelGab(k, h) }}</span></div>
                   <div class="tm" v-if="tg.selesai && (tg.oleh || tg.tgl)">Selesai{{ tg.oleh ? ' oleh ' + tg.oleh : '' }}{{ tg.tgl ? ' &middot; ' + tglJam(tg.tgl) : '' }}</div>
-                  <div class="tm" v-if="tg.pembuat && tg.pembuat !== k.pembuat">Ditambah oleh {{ tg.pembuat }}<template v-if="tg.dibuat"> &middot; {{ tglPendek(tg.dibuat) }}</template></div>
                 </div>
                 <ikon-awan v-if="tg.antre" :s="tg.antre"></ikon-awan>
               </div>
