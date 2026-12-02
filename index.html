@@ -434,6 +434,11 @@
   @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
   .tanim{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;font-size:14px;color:var(--text)}
   .tanim input{width:18px;height:18px}
+.democta{margin-top:14px;padding:16px 18px;font-size:1.08rem;font-weight:800;background:linear-gradient(135deg,#2457d6,#5b3fd6)!important;color:#fff!important;box-shadow:0 8px 22px rgba(70,70,220,.35);display:flex;align-items:center;justify-content:center;gap:10px}
+.democta .dc-i{font-size:.9rem}
+.democ-n{margin:8px 0 0;text-align:center;font-size:.82rem;color:#64748b}
+.atau{display:flex;align-items:center;gap:10px;margin:18px 0 10px;color:#64748b;font-size:.82rem}
+.atau:before,.atau:after{content:"";flex:1;height:1px;background:#e2e8f0}
 .demobox{margin-top:16px;padding:14px 16px;border:1.5px dashed #6366f1;border-radius:14px;background:#eef2ff;display:flex;flex-direction:column;gap:6px;font-size:.92rem;color:#1e293b}
 .demobox b{color:#3730a3}.demobox code{background:#fff;border:1px solid #c7d2fe;border-radius:6px;padding:1px 8px;font-weight:700}
 .ghostdemo{background:#fff!important;color:#3730a3!important;border:1.5px solid #6366f1!important;margin-top:6px}
@@ -733,13 +738,15 @@ body.noanim .sl-maju-enter-active,body.noanim .sl-maju-leave-active,body.noanim 
         <h1 class="gt">Portal Dokumen</h1>
         <p class="bt">Semua pekerjaan kantor, terpantau dalam satu tempat.</p>
         <p class="bs">Dokumen tersimpan. Tugas terbagi. Deadline terpantau. Progres terlihat.</p>
+        <button class="btn block democta" :disabled="loading" @click="coba"><span class="dc-i">&#9654;</span> {{ loading && idInput === 'DEMO' ? 'Membuka demo...' : 'Coba Demo Sekarang' }}</button>
+        <p class="democ-n">Gratis &middot; 1 klik &middot; tanpa daftar &middot; tanpa password</p>
         <div class="bchips">
           <span class="bc c1"><i>&#128196;</i>Dokumen tertata</span>
           <span class="bc c2"><i>&#9200;</i>Deadline terpantau</span>
           <span class="bc c3"><i>&#128204;</i>Tugas terbagi</span>
           <span class="bc c4"><i>&#128200;</i>Progres terukur</span>
         </div>
-        <p class="gs gid">Masukkan ID_APP dari admin untuk membuka daftar dokumen dan kegiatan.</p>
+        <div class="atau"><span>sudah punya ID_APP dari admin?</span></div>
         <label for="idapp">ID_APP</label>
         <input id="idapp" class="idinput" type="text" v-model.trim="idInput" placeholder="contoh: K7M3QZ" @keyup.enter="masuk" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="10">
         <div class="notice bad" v-if="error">{{ error }}</div>
@@ -748,11 +755,7 @@ body.noanim .sl-maju-enter-active,body.noanim .sl-maju-leave-active,body.noanim 
           <button class="linkbtn" @click="lupa.open=true; lupa.error=''; lupa.pesan=''">Lupa ID_APP?</button>
           <a :href="registrasiUrl" v-if="registrasiUrl">Daftar sebagai admin</a>
         </div>
-        <div class="demobox">
-          <b>Ingin mencoba dulu?</b>
-          <span>Buka mode demo dengan data contoh. Gratis, tanpa daftar. <small style="opacity:.7">(Kunjungan demo dicatat secara anonim.)</small></span>
-          <button class="btn block ghostdemo" :disabled="loading" @click="coba">Coba Demo</button>
-        </div>
+        <p class="democ-n" style="margin-top:14px">Kunjungan demo dicatat secara anonim.</p>
       </template>
 
       <template v-else>
@@ -2602,6 +2605,7 @@ new Vue({
     var saved = dariUrl || this.ls('get', 'dp_idapp');
     this.kantorMuatLS();
     if (saved) { this.idInput = saved; this.masuk(true); }
+    else this.catatDemo('halaman_dibuka');          // pengunjung baru yang melihat gerbang
   },
   methods: {
     ls: function (op, key, val) {
@@ -2669,7 +2673,11 @@ new Vue({
         var raw = self.ls('get', 'dp_sess_' + r.tenant.id), s = null;
         try { s = raw ? JSON.parse(raw) : null; } catch (e) { s = null; }
         if (s && s.token) { self.token = s.token; self.user = s.user; }
-        if (self.tenant.requireLogin && !self.token) { self.adminLogin = false; self.screen = 'login'; return; }
+        if (self.tenant.requireLogin && !self.token) {
+          self.adminLogin = false; self.screen = 'login';
+          if (id === DEMO_ID) { self.username = 'demo'; self.password = 'demo'; self.login(); }      // akun demo bersifat publik: langsung masuk, tanpa mengetik
+          return;
+        }
         self.tab = 'kegiatan';
         self.muatDokumen();
       }).catch(function (e) { self.loading = false; self.error = self.pesanGalat(e); });
