@@ -228,6 +228,7 @@
   .tt{flex:1;min-width:0;word-break:break-word}
   .tt input{padding:7px 10px;font-size:14px}
   .tm{font-size:12px;color:var(--muted)}
+  .kdibuat{font-size:12px;color:var(--muted);margin-top:3px}
   .kh{cursor:pointer;padding:10px 14px;gap:12px}
   .ring,.ring svg{width:46px;height:46px}
   .ring span{font-size:12px}
@@ -482,6 +483,7 @@
 .bdrop .bh{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
 .bdrop .bkos{padding:10px 2px}
 .bdrop .bi2{background:linear-gradient(90deg,#fff6d1,#fff);border:1px solid #f5d98a}
+@media(max-width:520px){.bdrop{position:fixed;left:12px;right:12px;top:66px;width:auto}}
 .lengket{position:sticky;top:0;z-index:40;background:var(--bg);margin:0 -16px 14px;padding:10px 16px 0;box-shadow:0 0 0 rgba(16,24,40,0);transition:box-shadow .2s,padding .2s}
 .lengket header.top{margin-bottom:8px}
 .lengket .tabs{margin-bottom:0}
@@ -939,6 +941,7 @@ body.noanim .sl-maju-enter-active,body.noanim .sl-maju-leave-active,body.noanim 
                 <span class="telat" v-if="k.selesai && k.telat > 0">Selesai terlambat {{ k.telat }} hari</span>
                 <span class="muted"><b class="dldate" v-if="k.deadline">{{ tglDl(k.deadline) }}</b><template v-if="ketKeg(k)"><template v-if="k.deadline"> &middot; </template>{{ ketKeg(k) }}</template></span>
               </div>
+              <div class="kdibuat" v-if="k.pembuat">Dibuat oleh {{ k.pembuat }}<template v-if="k.dibuat"> &middot; {{ tglPendek(k.dibuat) }}</template></div>
             </div>
             <ikon-awan v-if="k.antre" :s="k.antre"></ikon-awan>
             <span class="chev" :class="{on: bukaKeg===k.id}">&#9662;</span>
@@ -969,6 +972,7 @@ body.noanim .sl-maju-enter-active,body.noanim .sl-maju-leave-active,body.noanim 
                   <span class="tj">{{ tg.judul }}</span>
                   <div class="pjs" v-if="tg.pj && tg.pj.length"><span class="pj" :class="{me: tg.pj[i2] === saya}" v-for="(h, i2) in tg.pj" :key="h"><b v-if="h===saya">&#10022;</b> {{ h===saya ? 'Untukmu' : '@' + pjNama(h) }}</span><span class="pjbaru" v-if="pjBaru[tg.id]">BARU</span></div>
                   <div class="tm" v-if="tg.selesai && (tg.oleh || tg.tgl)">Selesai{{ tg.oleh ? ' oleh ' + tg.oleh : '' }}{{ tg.tgl ? ' &middot; ' + tglJam(tg.tgl) : '' }}</div>
+                  <div class="tm" v-if="tg.pembuat && tg.pembuat !== k.pembuat">Ditambah oleh {{ tg.pembuat }}<template v-if="tg.dibuat"> &middot; {{ tglPendek(tg.dibuat) }}</template></div>
                 </div>
                 <div class="tt" v-else><input type="text" v-model.trim="editT.judul" maxlength="200" @keyup.enter="simpanEditT">
                   <div class="mbar" v-if="saranMention(editT.judul).length"><button v-for="o in saranMention(editT.judul)" :key="o.h" @click="editT.judul = pasangMention(editT.judul, o.h)">@{{ o.h }}<small>{{ o.n }}</small></button></div></div>
@@ -1075,6 +1079,7 @@ body.noanim .sl-maju-enter-active,body.noanim .sl-maju-leave-active,body.noanim 
                 <span class="pjtag" v-if="k.nSaya>0 && !k.selesai"><span class="pin">&#128204;</span> {{ k.nSaya }} untukmu</span>
                 <span class="muted"><b class="dldate" v-if="k.deadline">{{ tglDl(k.deadline) }}</b><template v-if="ketKeg(k)"><template v-if="k.deadline"> &middot; </template>{{ ketKeg(k) }}</template></span>
               </div>
+              <div class="kdibuat" v-if="k.pembuat">Dibuat oleh {{ k.pembuat }}<template v-if="k.dibuat"> &middot; {{ tglPendek(k.dibuat) }}</template></div>
             </div>
             <ikon-awan v-if="k.antre" :s="k.antre"></ikon-awan>
             <span class="chev" :class="{on: gabBuka===k.gid}">&#9662;</span>
@@ -1092,6 +1097,7 @@ body.noanim .sl-maju-enter-active,body.noanim .sl-maju-leave-active,body.noanim 
                   <span class="tj">{{ tg.judul }}</span>
                   <div class="pjs" v-if="tg.pj && tg.pj.length"><span class="pj" :class="{me: h === k.sayaK}" v-for="h in tg.pj" :key="h"><b v-if="h===k.sayaK">&#10022;</b> {{ h===k.sayaK ? 'Untukmu' : '@' + pjLabelGab(k, h) }}</span></div>
                   <div class="tm" v-if="tg.selesai && (tg.oleh || tg.tgl)">Selesai{{ tg.oleh ? ' oleh ' + tg.oleh : '' }}{{ tg.tgl ? ' &middot; ' + tglJam(tg.tgl) : '' }}</div>
+                  <div class="tm" v-if="tg.pembuat && tg.pembuat !== k.pembuat">Ditambah oleh {{ tg.pembuat }}<template v-if="tg.dibuat"> &middot; {{ tglPendek(tg.dibuat) }}</template></div>
                 </div>
                 <ikon-awan v-if="tg.antre" :s="tg.antre"></ikon-awan>
               </div>
@@ -1826,14 +1832,14 @@ function demoBangun() {
     nama: 'Demo · Bagian Keuangan',
     users: [user('demo', 'Pengguna Demo', 'admin', true), user('sari', 'Sari Dewi', 'admin'), user('budi', 'Budi Santoso', 'anggota'), user('rina', 'Rina Marlina', 'anggota')],
     kegiatan: [
-      { id: demoId('k'), nama: 'Laporan Keuangan Triwulan IV', keterangan: '', deadline: demoTgl(1), selesai: false, oleh: '', tgl: '', tugas: [T('Rekap transaksi', 'Sari Dewi', -2, 14, 35), T('Verifikasi bukti pendukung', 'Budi Santoso', -1, 10, 12), T('Review oleh pimpinan', '', 0, 0, 0, ['sari']), T('Unggah laporan final', '', 0, 0, 0, ['demo'])] },
-      { id: demoId('k'), nama: 'Rapat Koordinasi Tahunan', keterangan: '', deadline: demoTgl(-2), selesai: false, oleh: '', tgl: '', tugas: [T('Susun undangan', 'Rina Marlina', -4, 9, 5), T('Siapkan materi presentasi', '', 0, 0, 0, ['demo', 'budi']), T('Notulen rapat', '', 0, 0, 0, ['rina'])] },
-      { id: demoId('k'), nama: 'Pengadaan ATK 2027', keterangan: '', deadline: demoTgl(3), selesai: false, oleh: '', tgl: '', tugas: [T('Kumpulkan usulan unit', 'Budi Santoso', -3, 16, 40), T('Bandingkan harga vendor', '', 0, 0, 0, ['budi']), T('Persetujuan anggaran', '', 0, 0, 0, ['demo'])] },
-      { id: demoId('k'), nama: 'Pelatihan Pegawai Baru', keterangan: '', deadline: demoTgl(3), selesai: false, oleh: '', tgl: '', tugas: [T('Jadwal & ruangan'), T('Modul pelatihan')] },
-      { id: demoId('k'), nama: 'Audit Internal Semester II', keterangan: '', deadline: demoTgl(9), selesai: false, oleh: '', tgl: '', tugas: [T('Siapkan dokumen pendukung', 'Sari Dewi', -1, 13, 20), T('Wawancara auditor', 'Sari Dewi', 0, 8, 50), T('Tindak lanjut temuan', '', 0, 0, 0, ['sari']), T('Laporan hasil')] },
-      { id: demoId('k'), nama: 'Evaluasi Kinerja Semester', keterangan: '', deadline: demoTgl(12), selesai: false, oleh: '', tgl: '', tugas: [T('Isi formulir penilaian'), T('Diskusi 1:1')] },
-      { id: demoId('k'), nama: 'Arsip Dokumen Tahunan', keterangan: '', deadline: demoTgl(20), selesai: false, oleh: '', tgl: '', tugas: [] },
-      { id: demoId('k'), nama: 'Kick-off Proyek Digitalisasi', keterangan: '', deadline: demoTgl(-1), selesai: true, oleh: 'Rina Marlina', tgl: demoIso(-2, 15, 30), tugas: [T('Susun timeline', 'Rina Marlina', -4, 11, 0), T('Tentukan PIC', 'Budi Santoso', -3, 9, 45), T('Presentasi kick-off', 'Rina Marlina', -2, 15, 30)] }
+      { id: demoId('k'), nama: 'Laporan Keuangan Triwulan IV', keterangan: '', deadline: demoTgl(1), selesai: false, oleh: '', tgl: '', pembuat: 'Rina Marlina', dibuat: demoIso(-6, 9, 15), tugas: [T('Rekap transaksi', 'Sari Dewi', -2, 14, 35), T('Verifikasi bukti pendukung', 'Budi Santoso', -1, 10, 12), T('Review oleh pimpinan', '', 0, 0, 0, ['sari']), T('Unggah laporan final', '', 0, 0, 0, ['demo'])] },
+      { id: demoId('k'), nama: 'Rapat Koordinasi Tahunan', keterangan: '', deadline: demoTgl(-2), selesai: false, oleh: '', tgl: '', pembuat: 'Sari Dewi', dibuat: demoIso(-7, 9, 15), tugas: [T('Susun undangan', 'Rina Marlina', -4, 9, 5), T('Siapkan materi presentasi', '', 0, 0, 0, ['demo', 'budi']), T('Notulen rapat', '', 0, 0, 0, ['rina'])] },
+      { id: demoId('k'), nama: 'Pengadaan ATK 2027', keterangan: '', deadline: demoTgl(3), selesai: false, oleh: '', tgl: '', pembuat: 'Budi Santoso', dibuat: demoIso(-8, 9, 15), tugas: [T('Kumpulkan usulan unit', 'Budi Santoso', -3, 16, 40), T('Bandingkan harga vendor', '', 0, 0, 0, ['budi']), T('Persetujuan anggaran', '', 0, 0, 0, ['demo'])] },
+      { id: demoId('k'), nama: 'Pelatihan Pegawai Baru', keterangan: '', deadline: demoTgl(3), selesai: false, oleh: '', tgl: '', pembuat: 'Rina Marlina', dibuat: demoIso(-9, 9, 15), tugas: [T('Jadwal & ruangan'), T('Modul pelatihan')] },
+      { id: demoId('k'), nama: 'Audit Internal Semester II', keterangan: '', deadline: demoTgl(9), selesai: false, oleh: '', tgl: '', pembuat: 'Sari Dewi', dibuat: demoIso(-6, 9, 15), tugas: [T('Siapkan dokumen pendukung', 'Sari Dewi', -1, 13, 20), T('Wawancara auditor', 'Sari Dewi', 0, 8, 50), T('Tindak lanjut temuan', '', 0, 0, 0, ['sari']), T('Laporan hasil')] },
+      { id: demoId('k'), nama: 'Evaluasi Kinerja Semester', keterangan: '', deadline: demoTgl(12), selesai: false, oleh: '', tgl: '', pembuat: 'Budi Santoso', dibuat: demoIso(-7, 9, 15), tugas: [T('Isi formulir penilaian'), T('Diskusi 1:1')] },
+      { id: demoId('k'), nama: 'Arsip Dokumen Tahunan', keterangan: '', deadline: demoTgl(20), selesai: false, oleh: '', tgl: '', pembuat: 'Rina Marlina', dibuat: demoIso(-8, 9, 15), tugas: [] },
+      { id: demoId('k'), nama: 'Kick-off Proyek Digitalisasi', keterangan: '', deadline: demoTgl(-1), selesai: true, oleh: 'Rina Marlina', tgl: demoIso(-2, 15, 30), pembuat: 'Sari Dewi', dibuat: demoIso(-9, 9, 15), tugas: [T('Susun timeline', 'Rina Marlina', -4, 11, 0), T('Tentukan PIC', 'Budi Santoso', -3, 9, 45), T('Presentasi kick-off', 'Rina Marlina', -2, 15, 30)] }
     ],
     priv: [
       { id: demoId('p'), nama: 'Tagihan listrik & internet', keterangan: '', deadline: demoTgl(2), selesai: '', tgl: '', tugas: [Pt('Bayar listrik', 1, -1), Pt('Bayar internet', 0)] },
@@ -1879,13 +1885,13 @@ function demoEngine(req) {
       catat('Deadline', k.selesai ? 'Tugas selesai' : 'Tugas dibuka lagi', k.judul + ' (' + h.k.nama + ')'); return { ok: true, oleh: k.oleh, tgl: k.tgl };
     case 'kegiatanSimpan':
       k = req.k || {}; i = demoCari(db.kegiatan, k.id || k.idBaru);
-      if (i < 0) { db.kegiatan.push({ id: k.idBaru || demoId('k'), nama: k.nama, keterangan: k.keterangan || '', deadline: k.deadline || '', selesai: false, oleh: '', tgl: '', tugas: (k.tugas || []).map(function (j, n) { return { id: demoId('t'), judul: j, selesai: false, oleh: '', tgl: '', pj: ((k.tugasPj || [])[n] || []).slice(0, 5) }; }) }); }
+      if (i < 0) { db.kegiatan.push({ id: k.idBaru || demoId('k'), nama: k.nama, keterangan: k.keterangan || '', deadline: k.deadline || '', selesai: false, oleh: '', tgl: '', pembuat: me.nama, dibuat: new Date().toISOString(), tugas: (k.tugas || []).map(function (j, n) { return { id: demoId('t'), judul: j, selesai: false, oleh: '', tgl: '', pembuat: me.nama, dibuat: new Date().toISOString(), pj: ((k.tugasPj || [])[n] || []).slice(0, 5) }; }) }); }
       else { db.kegiatan[i].nama = k.nama; db.kegiatan[i].keterangan = k.keterangan || ''; db.kegiatan[i].deadline = k.deadline || ''; }
       catat('Deadline', 'Simpan kegiatan', k.nama); return ok;
     case 'kegiatanHapus': i = demoCari(db.kegiatan, req.kegiatanId); if (i > -1) { catat('Deadline', 'Hapus kegiatan', db.kegiatan[i].nama); db.kegiatan.splice(i, 1); } return ok;
     case 'taskSimpan':
       if (req.taskId) { var h2 = demoTugas(db.kegiatan, req.taskId); if (h2) { h2.k.tugas[h2.i].judul = req.judul; if (req.pj) h2.k.tugas[h2.i].pj = req.pj.slice(0, 5); } }
-      else { i = demoCari(db.kegiatan, req.kegiatanId); if (i > -1) (req.daftar || []).forEach(function (j, n) { db.kegiatan[i].tugas.push({ id: demoId('t'), judul: j, selesai: false, oleh: '', tgl: '', pj: ((req.pjDaftar || [])[n] || []).slice(0, 5) }); }); }
+      else { i = demoCari(db.kegiatan, req.kegiatanId); if (i > -1) (req.daftar || []).forEach(function (j, n) { db.kegiatan[i].tugas.push({ id: demoId('t'), judul: j, selesai: false, oleh: '', tgl: '', pembuat: me.nama, dibuat: new Date().toISOString(), pj: ((req.pjDaftar || [])[n] || []).slice(0, 5) }); }); }
       return ok;
     case 'taskHapus': var h3 = demoTugas(db.kegiatan, req.taskId); if (h3) h3.k.tugas.splice(h3.i, 1); return ok;
     case 'privKegSimpan':
@@ -3045,7 +3051,8 @@ new Vue({
         if (k.selesai === undefined) k.selesai = false;
         if (k.oleh === undefined) k.oleh = '';
         if (k.tgl === undefined) k.tgl = '';
-        k.tugas.forEach(function (x) { if (x.oleh === undefined) x.oleh = ''; if (x.tgl === undefined) x.tgl = ''; if (!x.pj) x.pj = []; });
+        if (k.pembuat === undefined) k.pembuat = '';
+        k.tugas.forEach(function (x) { if (x.pembuat === undefined) x.pembuat = ''; if (x.oleh === undefined) x.oleh = ''; if (x.tgl === undefined) x.tgl = ''; if (!x.pj) x.pj = []; });
         return k;
       });
       this.orang = res.orang || this.orang || []; this.saya = res.saya !== undefined ? res.saya : this.saya;
@@ -3530,8 +3537,8 @@ new Vue({
       if (!f.open) return;                           // sudah direkam (klik/Enter ganda)
       var id = 'K' + (Math.random().toString(36).slice(2, 12) + Date.now().toString(36)).replace(/[^a-z0-9]/g, '').slice(0, 16);
       var self = this, mm = tugas.map(function (x) { return self.mentionDari(x); }).filter(function (x) { return x.judul; });
-      var it = { id: id, nama: f.nama, keterangan: f.keterangan, deadline: f.deadline, tugasMentah: mm.map(function (x) { return x.judul; }), tugasPj: mm.map(function (x) { return x.pj; }), selesai: false, oleh: '', tgl: '', antre: 'proses', galat: '',
-                 tugas: mm.map(function (x, i) { return { id: 'tmp' + i + id, judul: x.judul, selesai: false, oleh: '', tgl: '', pj: x.pj }; }) };
+      var it = { id: id, nama: f.nama, keterangan: f.keterangan, deadline: f.deadline, tugasMentah: mm.map(function (x) { return x.judul; }), tugasPj: mm.map(function (x) { return x.pj; }), selesai: false, oleh: '', tgl: '', antre: 'proses', galat: '', pembuat: this.user ? this.user.nama : '', dibuat: new Date().toISOString(),
+                 tugas: mm.map(function (x, i) { return { id: 'tmp' + i + id, judul: x.judul, selesai: false, oleh: '', tgl: '', pj: x.pj, pembuat: self.user ? self.user.nama : '', dibuat: new Date().toISOString() }; }) };
       this.kegAntre.push(it);
       f.open = false;
       this.kegFilter = 'semua'; this.qKeg = '';
@@ -3934,7 +3941,7 @@ new Vue({
       var self = this, ori = this.tugasInput, m = this.mentionDari(ori), j = m.judul, asli = this.kegiatan.filter(function (x) { return x.id === k.id; })[0];
       if (!j || !asli) return;
       this.tugasInput = '';
-      var tmp = { id: this.idT(), judul: j, selesai: false, oleh: '', tgl: '', pj: m.pj, antre: 'proses' };
+      var tmp = { id: this.idT(), judul: j, selesai: false, oleh: '', tgl: '', pj: m.pj, antre: 'proses', pembuat: this.user ? this.user.nama : '', dibuat: new Date().toISOString() };
       asli.tugas.push(tmp);
       this.latar({ action: 'taskSimpan', kegiatanId: k.id, daftar: [j], pjDaftar: [m.pj], idDaftar: [tmp.id] }, function () {
         asli.tugas = asli.tugas.filter(function (x) { return x !== tmp; }); self.tugasInput = ori;
@@ -4040,6 +4047,10 @@ new Vue({
     jalankanKonfirm: function () { var fn = this.konfirm.fn; if (!this.konfirm.open || !fn) return; this.konfirm.open = false; this.konfirm.fn = null; fn.call(this); },
     tgl: function (s) { return s ? new Date(s).toLocaleString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : ''; },
     /* 24 Nov 2026, 14:35 (jam perangkat pengguna); data lama tanpa jam tampil tanpa jam */
+    tglPendek: function (s) {
+      var d = new Date(s); if (isNaN(d.getTime())) return '';
+      return d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
+    },
     tglJam: function (s) {
       if (!s) return '';
       var d = new Date(s); if (isNaN(d.getTime())) return '';
