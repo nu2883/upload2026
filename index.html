@@ -230,6 +230,19 @@
   .tm{font-size:12px;color:var(--muted)}
   .trow .tt{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:1px}
   .trow .tt .pjs{margin-top:0}.trow .tt .tm{flex-basis:100%}.trow .tt>input,.trow .tt>.mbar{flex:1 1 100%}
+  .rutinbar{display:flex;align-items:center;gap:12px;margin:12px 0;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#e0f2fe,#dbeafe);border:1.5px solid #60a5fa;color:#0b2a55}
+  .rutinbar .rb-i{font-size:1.5rem}.rutinbar div{flex:1;min-width:0}.rutinbar b{display:block}.rutinbar small{opacity:.75}
+  .cbx{display:flex;gap:10px;align-items:flex-start;margin:16px 0 0;padding:11px 12px;border:1.5px dashed #93c5fd;border-radius:12px;background:#f0f7ff;font-weight:400;cursor:pointer}
+  .cbx input{margin-top:3px;width:18px;height:18px;flex:none}.cbx b{display:block;font-size:14px}.cbx small{color:var(--muted);font-size:12px;line-height:1.35}
+  .rmod{max-width:640px}
+  .rtab{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+  .rtab th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+  .rtab td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+  .rtab .tc{text-align:center;white-space:nowrap}.rtab tr.mati td{opacity:.45}.rtab td input[type=checkbox]{width:18px;height:18px}
+  .rtab td small{display:block;color:var(--muted);font-size:12px}.rtab .ic{background:none;border:0;cursor:pointer;font-size:15px;padding:4px 6px;color:var(--muted)}
+  .rsum{margin-top:10px;font-size:13px;color:var(--muted)}
+  .rmod input[type=number]{width:110px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px;font-family:inherit}
+  .rmod .cbx{margin-top:12px}
   .kdibuat{font-size:12px;color:var(--muted);margin-top:3px}
   .kh{cursor:pointer;padding:10px 14px;gap:12px}
   .ring,.ring svg{width:46px;height:46px}
@@ -813,12 +826,15 @@ body.noanim .sl-maju-enter-active,body.noanim .sl-maju-leave-active,body.noanim 
         <button class="btn ghost sm" v-if="tampilLoginAdmin" @click="bukaLoginAdmin">Login</button>
         <div class="pmenu bellw" v-if="user">
           <button class="bell" :class="{nyala: lonceng.some(function (x) { return x.baru; })}" @click.stop="bukaLonceng" :title="lonceng.length ? lonceng.length + ' tugas untukmu' : 'Notifikasi'" aria-label="Notifikasi">
-            <svg class="bik" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="bn" v-if="lonceng.length">{{ lonceng.length > 9 ? '9+' : lonceng.length }}</span>
+            <svg class="bik" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="bn" v-if="lonceng.length + (rutinJatuh.length ? 1 : 0)">{{ lonceng.length + (rutinJatuh.length ? 1 : 0) > 9 ? '9+' : lonceng.length + (rutinJatuh.length ? 1 : 0) }}</span>
           </button>
           <div class="bback" v-if="bellOpen" @click="bellOpen=false"></div>
           <div class="bdrop" v-if="bellOpen" @click.stop>
             <div class="bh"><b>&#128204; Untukmu</b><button class="pclose" style="position:static" @click="bellOpen=false" aria-label="Tutup">&#10005;</button></div>
-            <div class="muted bkos" v-if="!lonceng.length">Belum ada tugas yang menandai kamu.</div>
+            <button class="um-i bi2" v-if="rutinJatuh.length" @click="rutinBuka('tinjau')">
+              <span class="um-t">&#128197; {{ rutinJatuh.length }} kegiatan bulanan {{ namaBulan }} siap dibuat</span><span class="um-k">Ketuk untuk meninjau &amp; membuat sekaligus</span>
+            </button>
+            <div class="muted bkos" v-if="!lonceng.length && !rutinJatuh.length">Belum ada tugas yang menandai kamu.</div>
             <button class="um-i bi2" v-for="x in lonceng" :key="x.kid + x.tg.id" @click="bukaDariLonceng(x)">
               <span class="um-t">{{ x.tg.judul }}</span><span class="pjbaru" v-if="x.baru">BARU</span>
               <span class="um-k">{{ x.k.nama }}<template v-if="x.kn"> &middot; {{ x.kn }}</template></span><span class="dlchip" :style="{'--uc': x.k.v.warna}">{{ x.k.v.label }}</span>
@@ -842,6 +858,7 @@ body.noanim .sl-maju-enter-active,body.noanim .sl-maju-leave-active,body.noanim 
               <span class="muted pid">ID_APP <span class="idtag">{{ tenant.id }}</span></span>
             </div>
             <button class="pitem" v-if="user" @click="bukaGantiPw(false, '')">&#128273; Ganti password</button>
+            <button class="pitem" v-if="user" @click="rutinBuka('kelola')">&#128197; Kegiatan bulanan</button>
             <button class="pitem" v-if="user && tenant.id!=='DEMO'" @click="bukaTab('kantor'); menuOpen=false">&#127970; Kantor saya</button>
             <template v-if="user && isAdmin">
               <button class="pitem" @click="bukaTab('pengguna'); menuOpen=false">&#128101; Pengguna</button>
@@ -889,6 +906,12 @@ body.noanim .sl-maju-enter-active,body.noanim .sl-maju-leave-active,body.noanim 
             <div class="hs"><b v-hitung="ringKeg.selesai">{{ ringKeg.selesai }}</b><span>Selesai</span></div>
             <div class="hs"><b v-hitung="ringKeg.persen">{{ ringKeg.persen }}%</b><span>Rata-rata progres</span></div>
           </div>
+        </div>
+
+        <div class="rutinbar" v-if="rutinJatuh.length">
+          <span class="rb-i">&#128197;</span>
+          <div><b>{{ rutinJatuh.length }} kegiatan bulanan {{ namaBulan }} belum dibuat</b><small>Tinjau, lalu buat sekaligus dengan satu klik.</small></div>
+          <button class="btn sm" @click="rutinBuka('tinjau')">Tinjau &amp; buat</button>
         </div>
 
         <div class="untukmu" v-if="tugasMendesak.length && kegFilter!=='saya'">
@@ -1726,6 +1749,68 @@ body.noanim .sl-maju-enter-active,body.noanim .sl-maju-leave-active,body.noanim 
     </div>
   </div>
 
+  <!-- ============ KEGIATAN BULANAN ============ -->
+  <div class="overlay" v-if="rm.open" @click.self="rm.open=false">
+    <div class="card modal rmod">
+      <template v-if="rm.v==='tinjau'">
+        <h2>&#128197; Kegiatan bulanan &middot; {{ namaBulan }}</h2>
+        <p class="muted">Centang yang akan dibuat bulan ini. Yang tidak dicentang dilewati untuk bulan ini saja.</p>
+        <table class="rtab">
+          <thead><tr><th><input type="checkbox" :checked="jmlCentang===rutinBaris.length" @change="rutinSemua($event.target.checked)" aria-label="Pilih semua"></th><th>Kegiatan</th><th>Deadline</th><th class="tc">Tugas</th></tr></thead>
+          <tbody>
+            <tr v-for="b in rutinBaris" :key="b.r.id" :class="{mati: !rm.centang[b.r.id]}">
+              <td><input type="checkbox" v-model="rm.centang[b.r.id]"></td>
+              <td>{{ b.r.nama }}</td><td>{{ tglHari(b.tgl) }}</td><td class="tc">{{ b.r.tugas.length }}</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="rsum">&#10003; {{ jmlCentang }} dari {{ rutinBaris.length }} dicentang</div>
+        <div class="row">
+          <button class="btn ghost" @click="rutinBuka('kelola')">Kelola</button>
+          <button class="btn" @click="rutinBuatSemua">{{ jmlCentang ? 'Buat ' + jmlCentang + ' kegiatan' : 'Lewati bulan ini' }}</button>
+        </div>
+      </template>
+      <template v-else-if="rm.v==='kelola'">
+        <h2>&#128197; Kegiatan bulanan</h2>
+        <p class="muted" v-if="!rutin.length">Belum ada. Centang &quot;Kegiatan bulanan&quot; saat menambah kegiatan, atau tambah di sini.</p>
+        <table class="rtab" v-else>
+          <thead><tr><th>Kegiatan</th><th class="tc">Tgl</th><th class="tc">Tugas</th><th class="tc">Aktif</th><th></th></tr></thead>
+          <tbody>
+            <tr v-for="x in rutin" :key="x.id" :class="{mati: !x.aktif}">
+              <td>{{ x.nama }}<small v-if="x.terakhir">Diproses: {{ namaBulanDari(x.terakhir) }}</small></td>
+              <td class="tc">{{ x.hari }}</td><td class="tc">{{ x.tugas.length }}</td>
+              <td class="tc"><input type="checkbox" :checked="x.aktif" @change="rutinAktif(x)" aria-label="Aktif"></td>
+              <td class="tc"><button class="ic" @click="rutinForm(x)" title="Edit">&#9998;</button><button class="ic" @click="rutinHapusTanya(x)" title="Hapus">&#10005;</button></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="row">
+          <button class="btn ghost" @click="rm.open=false">Tutup</button>
+          <button class="btn ghost" v-if="rutinJatuh.length" @click="rutinBuka('tinjau')">Tinjau bulan ini</button>
+          <button class="btn" @click="rutinForm(null)">+ Tambah</button>
+        </div>
+      </template>
+      <template v-else-if="rm.f">
+        <h2>{{ rm.f.id ? 'Edit' : 'Tambah' }} kegiatan bulanan</h2>
+        <label>Nama kegiatan</label>
+        <input type="text" v-model.trim="rm.f.nama" maxlength="120" placeholder="contoh: Laporan Capaian Output Bulanan">
+        <label>Deadline tiap tanggal <span class="opt">(1&ndash;31; bulan yang lebih pendek memakai tanggal terakhir)</span></label>
+        <input type="number" min="1" max="31" v-model.number="rm.f.hari">
+        <label class="cbx"><input type="checkbox" v-model="rm.f.geser"><span><b>Geser ke hari kerja</b><small>Jika tanggal itu jatuh pada Sabtu atau Minggu, deadline dimajukan ke Jumat.</small></span></label>
+        <label>Keterangan <span class="opt">(opsional)</span></label>
+        <textarea rows="2" maxlength="300" v-model.trim="rm.f.keterangan"></textarea>
+        <label>Tugas <span class="opt">(satu per baris; @nama untuk menugaskan)</span></label>
+        <textarea rows="5" v-model="rm.f.tugas" placeholder="Input data&#10;Review atasan @sari&#10;Kirim laporan"></textarea>
+        <div class="mbar" v-if="saranMention(rm.f.tugas, orang).length"><button v-for="o in saranMention(rm.f.tugas, orang)" :key="o.h" @click="rm.f.tugas = pasangMention(rm.f.tugas, o.h)">@{{ o.h }}<small>{{ o.n }}</small></button></div>
+        <div class="err" v-if="rm.f.error">{{ rm.f.error }}</div>
+        <div class="row">
+          <button class="btn ghost" @click="rm.v='kelola'">Batal</button>
+          <button class="btn" @click="rutinSimpanForm">Simpan</button>
+        </div>
+      </template>
+    </div>
+  </div>
+
   <!-- ============ MODAL TAMBAH/EDIT KEGIATAN (admin) ============ -->
   <div class="overlay" v-if="kegForm.open" @click.self="kegForm.open=false">
     <div class="card modal">
@@ -1743,6 +1828,10 @@ body.noanim .sl-maju-enter-active,body.noanim .sl-maju-leave-active,body.noanim 
         <textarea rows="5" v-model="kegForm.tugas" placeholder="Kumpulkan data @budi&#10;Susun draf&#10;Review atasan&#10;Kirim (ketik @ untuk menugaskan)"></textarea>
       <div class="mbar" v-if="saranMention(kegForm.tugas, orangForm).length"><button v-for="o in saranMention(kegForm.tugas, orangForm)" :key="o.h" @click="kegForm.tugas = pasangMention(kegForm.tugas, o.h)">@{{ o.h }}<small>{{ o.n }}</small></button></div>
       </template>
+      <label class="cbx" v-if="user && (!kegForm.kantor || kegForm.kantor===tenant.id) && !rutinAda(kegForm.nama)">
+        <input type="checkbox" v-model="kegForm.bulanan">
+        <span><b>Kegiatan bulanan</b><small>Tiap awal bulan muncul pemberitahuan, lalu dibuat otomatis dengan satu klik. Tanggal deadline di atas dipakai setiap bulan.</small></span>
+      </label>
       <div class="err" v-if="kegForm.error">{{ kegForm.error }}</div>
       <div class="row">
         <button class="btn ghost" @click="kegForm.open=false">Batal</button>
@@ -1818,7 +1907,7 @@ var REGISTRASI_URL = 'registerAdmin.html';
    Tidak ada yang dikirim atau disimpan ke Google Sheets/Drive; muat ulang halaman = data kembali awal.
    ============================================================ */
 var KANTOR_WARNA = ['#2457d6', '#0f9d58', '#e8710a', '#a142f4', '#d93025', '#00838f', '#c2185b', '#5d4037'];
-var OUTBOX_AKSI = ['taskSimpan', 'taskCentang', 'taskHapus', 'kegiatanCentang', 'kegiatanSimpan', 'kegiatanHapus', 'privKegSimpan', 'privKegCentang', 'privKegHapus', 'privTugasSimpan', 'privTugasCentang', 'privTugasHapus', 'linkSimpan', 'linkHapus', 'docSimpan', 'docHapus', 'berkasHapus'];
+var OUTBOX_AKSI = ['rutinSimpan', 'rutinHapus', 'rutinBuat', 'taskSimpan', 'taskCentang', 'taskHapus', 'kegiatanCentang', 'kegiatanSimpan', 'kegiatanHapus', 'privKegSimpan', 'privKegCentang', 'privKegHapus', 'privTugasSimpan', 'privTugasCentang', 'privTugasHapus', 'linkSimpan', 'linkHapus', 'docSimpan', 'docHapus', 'berkasHapus'];
 var DEMO_ID = 'DEMO', DEMO_URL = 'demo://engine', DEMO_TOKEN = 'demo-token';
 var demoDB = null, demoSeq = 0;
 function demoIso(h, jam, mnt) { var d = new Date(Date.now() + h * 864e5); d.setHours(jam || 9, mnt || 0, 0, 0); return d.toISOString(); }
@@ -1843,6 +1932,11 @@ function demoBangun() {
       { id: demoId('k'), nama: 'Evaluasi Kinerja Semester', keterangan: '', deadline: demoTgl(12), selesai: false, oleh: '', tgl: '', pembuat: 'Budi Santoso', dibuat: demoIso(-7, 9, 15), tugas: [T('Isi formulir penilaian'), T('Diskusi 1:1')] },
       { id: demoId('k'), nama: 'Arsip Dokumen Tahunan', keterangan: '', deadline: demoTgl(20), selesai: false, oleh: '', tgl: '', pembuat: 'Rina Marlina', dibuat: demoIso(-8, 9, 15), tugas: [] },
       { id: demoId('k'), nama: 'Kick-off Proyek Digitalisasi', keterangan: '', deadline: demoTgl(-1), selesai: true, oleh: 'Rina Marlina', tgl: demoIso(-2, 15, 30), pembuat: 'Sari Dewi', dibuat: demoIso(-9, 9, 15), tugas: [T('Susun timeline', 'Rina Marlina', -4, 11, 0), T('Tentukan PIC', 'Budi Santoso', -3, 9, 45), T('Presentasi kick-off', 'Rina Marlina', -2, 15, 30)] }
+    ],
+    rutin: [
+      { id: 'Rdemo000001', nama: 'Laporan Capaian Output Bulanan', keterangan: '', hari: 10, geser: true, aktif: true, terakhir: '', tugas: [{ judul: 'Input & monitor IKPA', pj: ['rina'] }, { judul: 'Review oleh pimpinan', pj: ['sari'] }, { judul: 'Kirim ke Kanwil', pj: [] }] },
+      { id: 'Rdemo000002', nama: 'SPJ Bulanan Bendahara', keterangan: '', hari: 15, geser: true, aktif: true, terakhir: '', tugas: [{ judul: 'Rekap bukti pengeluaran', pj: ['budi'] }, { judul: 'Verifikasi SPJ', pj: [] }] },
+      { id: 'Rdemo000003', nama: 'Rekonsiliasi Kas Bulanan', keterangan: '', hari: 25, geser: false, aktif: true, terakhir: '', tugas: [{ judul: 'Cocokkan buku kas dan rekening koran', pj: ['rina'] }] }
     ],
     priv: [
       { id: demoId('p'), nama: 'Tagihan listrik & internet', keterangan: '', deadline: demoTgl(2), selesai: '', tgl: '', tugas: [Pt('Bayar listrik', 1, -1), Pt('Bayar internet', 0)] },
@@ -1891,6 +1985,27 @@ function demoEngine(req) {
       if (i < 0) { db.kegiatan.push({ id: k.idBaru || demoId('k'), nama: k.nama, keterangan: k.keterangan || '', deadline: k.deadline || '', selesai: false, oleh: '', tgl: '', pembuat: me.nama, dibuat: new Date().toISOString(), tugas: (k.tugas || []).map(function (j, n) { return { id: demoId('t'), judul: j, selesai: false, oleh: '', tgl: '', pembuat: me.nama, dibuat: new Date().toISOString(), pj: ((k.tugasPj || [])[n] || []).slice(0, 5) }; }) }); }
       else { db.kegiatan[i].nama = k.nama; db.kegiatan[i].keterangan = k.keterangan || ''; db.kegiatan[i].deadline = k.deadline || ''; }
       catat('Deadline', 'Simpan kegiatan', k.nama); return ok;
+    case 'rutinMuat': return { ok: true, rutin: demoSalin(db.rutin || []) };
+    case 'rutinSimpan':
+      db.rutin = db.rutin || []; k = req.r || {}; i = demoCari(db.rutin, k.id);
+      if (i < 0) db.rutin.push({ id: k.id, nama: k.nama, keterangan: k.keterangan || '', hari: k.hari, tugas: k.tugas || [], geser: !!k.geser, aktif: k.aktif !== false, terakhir: k.terakhir || '' });
+      else db.rutin[i] = { id: k.id, nama: k.nama, keterangan: k.keterangan || '', hari: k.hari, tugas: k.tugas || [], geser: !!k.geser, aktif: k.aktif !== false, terakhir: db.rutin[i].terakhir };
+      catat('Deadline', 'Simpan kegiatan bulanan', k.nama); return ok;
+    case 'rutinHapus': db.rutin = (db.rutin || []).filter(function (x) { return x.id !== req.id; }); return ok;
+    case 'rutinBuat':
+      db.rutin = db.rutin || []; var dibuatN = 0;
+      (req.item || []).forEach(function (it) {
+        var ri = demoCari(db.rutin, it.id); if (ri < 0) return;
+        var rr = db.rutin[ri], kid = 'K' + rr.id + String(req.bulan).replace('-', '');
+        if (demoCari(db.kegiatan, kid) < 0) {
+          db.kegiatan.push({ id: kid, nama: rr.nama, keterangan: rr.keterangan || '', deadline: it.tgl, selesai: false, oleh: '', tgl: '', pembuat: me.nama, dibuat: new Date().toISOString(),
+            tugas: (rr.tugas || []).map(function (t) { return { id: demoId('t'), judul: t.judul, selesai: false, oleh: '', tgl: '', pembuat: me.nama, dibuat: new Date().toISOString(), pj: (t.pj || []).slice() }; }) });
+          dibuatN++;
+        }
+        rr.terakhir = req.bulan;
+      });
+      (req.lewati || []).forEach(function (rid) { var ri = demoCari(db.rutin, rid); if (ri > -1) db.rutin[ri].terakhir = req.bulan; });
+      catat('Deadline', 'Buat kegiatan bulanan', dibuatN + ' kegiatan'); return ok;
     case 'kegiatanHapus': i = demoCari(db.kegiatan, req.kegiatanId); if (i > -1) { catat('Deadline', 'Hapus kegiatan', db.kegiatan[i].nama); db.kegiatan.splice(i, 1); } return ok;
     case 'taskSimpan':
       if (req.taskId) { var h2 = demoTugas(db.kegiatan, req.taskId); if (h2) { h2.k.tugas[h2.i].judul = req.judul; if (req.pj) h2.k.tugas[h2.i].pj = req.pj.slice(0, 5); } }
@@ -2195,7 +2310,8 @@ new Vue({
       user: null, token: '', tenant: null, engineUrl: '', engineNo: 0, docs: [], users: [],
       registrasiUrl: REGISTRASI_URL,
       tab: 'dokumen', tabSiap: false, kegiatan: [], bukaKeg: '', kegFilter: 'semua', tugasInput: '', editT: { id: '', judul: '' }, sekarang: Date.now(),
-      kegForm: { open: false, busy: false, id: null, nama: '', keterangan: '', deadline: '', tugas: '', error: '' },
+      kegForm: { open: false, busy: false, id: null, nama: '', keterangan: '', deadline: '', tugas: '', error: '', bulanan: false },
+      rutin: [], rm: { open: false, v: 'tinjau', centang: {}, f: null },
       q: '', kategori: '', status: 'semua', toast: '', toastTipe: '', toastTimer: null, bukaId: '', menuOpen: false, anim: true, tema: 'biru', temaDaftar: [{ v: 'biru', n: 'Biru', a: '#2457d6', b: '#5b3fd6' }, { v: 'zamrud', n: 'Zamrud', a: '#0f766e', b: '#15803d' }, { v: 'ungu', n: 'Ungu', a: '#6d28d9', b: '#c026d3' }, { v: 'jingga', n: 'Jingga', a: '#ea580c', b: '#db2777' }, { v: 'mawar', n: 'Mawar', a: '#be185d', b: '#7c3aed' }], salinId: '', salinTimer: null, kegView: prefTersimpan('dp_keg_view', ['daftar', 'kalender'], 'daftar'), privView: prefTersimpan('dp_priv_view', ['daftar', 'kalender'], 'daftar'), kegHari: '', privHari: '', kegFull: false, privFull: false, kegModal: false, privModal: false, bgJalan: 0, gantiPw: { open: false, wajib: false, lama: '', baru: '', ulang: '', lihat: false, error: '', busy: false }, resetPw: { open: false, u: null, pw: '', error: '', busy: false }, fontPx: 15, priv: [], privAntre: [], bukaPriv: '', privTugasInput: '', editPT: { id: '', judul: '' }, qPriv: '', privFilter: 'semua', halPriv: 1, perPriv: ukuranTersimpan('dp_per_priv'), privForm: { open: false, busy: false, id: null, nama: '', keterangan: '', deadline: '', tugas: '', error: '' }, rekapOpen: false, links: [], qLink: '', linkView: prefTersimpan('dp_link_view', ['grid', 'list'], 'grid'), linkUrut: prefTersimpan('dp_link_urut', ['populer', 'nama', 'nama-desc', 'terbaru'], 'populer'), klikBuf: {}, klikTimer: null, halLink: 1, perLink: ukuranTersimpan('dp_per_link'), linkForm: { open: false, busy: false, id: null, judul: '', url: '', keterangan: '', error: '' }, lihatPw: false, lupa: { open: false, email: '', busy: false, error: '', pesan: '' }, kegAntre: [], hal: 1, perHal: ukuranTersimpan('dp_per_dok'), halKeg: 1, perKeg: ukuranTersimpan('dp_per_keg'), qKeg: '', antrean: [], aktifKirim: 0, segarTimer: null, antreTimer: null, peringatIdb: false,
       pv: { open: false, loading: false, error: '', url: '', jenis: '', nama: '', file: '' },
       up: { open: false, doc: null, nama: '', items: [], busy: false, progress: 0, ke: 0, error: '' },
@@ -2495,6 +2611,14 @@ new Vue({
       if (!kid || !this.tenant || kid === this.tenant.id) return this.orang;
       var d = this.gab.data[kid]; return (d && d.orang) || [];          // hanya orang dari kantor tujuan itu sendiri
     },
+    bulanKini: function () { var d = new Date(this.sekarang || Date.now()); return d.getFullYear() + '-' + (d.getMonth() + 1 < 10 ? '0' : '') + (d.getMonth() + 1); },
+    namaBulan: function () { return this.namaBulanDari(this.bulanKini); },
+    rutinJatuh: function () { var b = this.bulanKini; return this.user ? this.rutin.filter(function (x) { return x.aktif && String(x.terakhir || '') < b; }) : []; },
+    rutinBaris: function () {
+      var self = this;
+      return this.rutinJatuh.map(function (x) { return { r: x, tgl: self.rutinTgl(x, self.bulanKini) }; }).sort(function (a, b) { return a.tgl < b.tgl ? -1 : a.tgl > b.tgl ? 1 : 0; });
+    },
+    jmlCentang: function () { var c = this.rm.centang; return this.rutinBaris.filter(function (b) { return c[b.r.id]; }).length; },
     lonceng: function () {
       var self = this, out = [];
       var tambah = function (k, kid, kn, sy, baruMap) {
@@ -3034,7 +3158,7 @@ new Vue({
       if (this.tenant.requireLogin) { this.screen = 'login'; this.docs = []; } else this.muatDokumen();
     },
     gantiId: function () {
-      this.ls('del', 'dp_idapp');
+      this.ls('del', 'dp_idapp'); this.rutin = []; this._rutinT = '';
       this.antrean = []; this.outbox = []; this._outDimuat = ''; this.kegiatan = []; this.kegAntre = []; this.links = []; this.priv = []; this.privAntre = []; this.screen = 'gate'; this.tenant = null; this.docs = []; this.user = null; this.token = ''; this.error = ''; this.idInput = '';
     },
 
@@ -3089,6 +3213,7 @@ new Vue({
       this.outboxMuat(); this.outboxJalan();
       this.pjPeriksa();
       this.kantorSetelahMuat();
+      if (this.user && this._rutinT !== this.tenant.id) { this._rutinT = this.tenant.id; this.rutinMuat(); }
     },
     segarkan: function (tampilToast) {
       var self = this;
@@ -3918,8 +4043,8 @@ new Vue({
     },
     bukaKegForm: function (k) {
       this.kegForm = k
-        ? { open: true, busy: false, id: k.id, nama: k.nama, keterangan: k.keterangan || '', deadline: k.deadline || '', tugas: '', error: '', kantor: this.tenant.id }
-        : { open: true, busy: false, id: null, nama: '', keterangan: '', deadline: '', tugas: '', error: '', kantor: (this.tab === 'gabungan' && this.gabKantor) || this.tenant.id };
+        ? { open: true, busy: false, id: k.id, nama: k.nama, keterangan: k.keterangan || '', deadline: k.deadline || '', tugas: '', error: '', bulanan: false, kantor: this.tenant.id }
+        : { open: true, busy: false, id: null, nama: '', keterangan: '', deadline: '', tugas: '', error: '', bulanan: false, kantor: (this.tab === 'gabungan' && this.gabKantor) || this.tenant.id };
     },
     simpanKegForm: function () {
       var f = this.kegForm, self = this;
@@ -3928,10 +4053,19 @@ new Vue({
       f.error = ''; f.busy = true;
       var tugas = f.tugas.split(/\r?\n/).map(function (x) { return x.trim(); }).filter(Boolean);
       if (!f.id && f.kantor && f.kantor !== this.tenant.id) { f.busy = false; this.rekamKantorLain(f, tugas); return; }
-      if (!f.id) { f.busy = false; this.rekamKeg(f, tugas); return; }
+      var bulanan = !!f.bulanan && this.user && !this.rutinAda(f.nama);
+      if (bulanan && !f.deadline) { f.busy = false; f.error = 'Isi deadline untuk kegiatan bulanan. Tanggalnya dipakai setiap bulan.'; return; }
+      if (!f.id) {
+        f.busy = false;
+        var mmR = bulanan ? tugas.map(function (x) { return self.mentionDari(x); }).filter(function (x) { return x.judul; }).map(function (x) { return { judul: x.judul, pj: x.pj }; }) : null;
+        this.rekamKeg(f, tugas);
+        if (bulanan) this.rutinSimpanBaru(f.nama, f.keterangan, f.deadline, mmR);
+        return;
+      }
       f.busy = false;
       var asli = this.kegiatan.filter(function (x) { return x.id === f.id; })[0];
       if (!asli) { f.open = false; return; }
+      if (bulanan) this.rutinSimpanBaru(f.nama, f.keterangan, f.deadline, asli.tugas.map(function (t) { return { judul: t.judul, pj: (t.pj || []).slice() }; }));
       var lama = { nama: asli.nama, keterangan: asli.keterangan, deadline: asli.deadline };
       asli.nama = f.nama; asli.keterangan = f.keterangan; asli.deadline = f.deadline; f.open = false;
       this.latar({ action: 'kegiatanSimpan', k: { id: f.id, nama: f.nama, keterangan: f.keterangan, deadline: f.deadline } }, function () { Object.assign(asli, lama); });
@@ -4051,6 +4185,83 @@ new Vue({
     },
 
     /* ---------- util ---------- */
+    /* ---------- KEGIATAN BULANAN ---------- */
+    namaBulanDari: function (b) { var m = /^(\d{4})-(\d{2})$/.exec(String(b || '')); if (!m) return ''; return new Date(+m[1], +m[2] - 1, 1).toLocaleDateString('id-ID', { month: 'long', year: 'numeric' }); },
+    rutinTgl: function (x, bln) {
+      var m = /^(\d{4})-(\d{2})$/.exec(bln), y = +m[1], mo = +m[2], akhir = new Date(y, mo, 0).getDate(), d = Math.min(Math.max(1, x.hari | 0), akhir);
+      if (x.geser) { var w = new Date(y, mo - 1, d).getDay(); if (w === 6) d -= 1; else if (w === 0) d -= 2; if (d < 1) d = 1; }
+      return y + '-' + (mo < 10 ? '0' : '') + mo + '-' + (d < 10 ? '0' : '') + d;
+    },
+    tglHari: function (iso) { var d = new Date(iso + 'T00:00:00'); return isNaN(d.getTime()) ? '' : d.toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short' }); },
+    rutinAda: function (nama) { var n = String(nama || '').trim().toLowerCase(); return !!n && this.rutin.some(function (x) { return String(x.nama).trim().toLowerCase() === n; }); },
+    rutinMuat: function () {
+      var self = this; if (!this.tenant || !this.user) return;
+      this.engine({ action: 'rutinMuat' }, { retry: true, senyap: true, tanpaPil: true }).then(function (res) { if (res && res.ok) self.rutin = res.rutin || []; }).catch(function () {});
+    },
+    rutinBuka: function (v) {
+      this.menuOpen = false; this.bellOpen = false;
+      if (v === 'tinjau' && this.rutinJatuh.length) {
+        var c = {}; this.rutinJatuh.forEach(function (x) { c[x.id] = true; });
+        this.rm = { open: true, v: 'tinjau', centang: c, f: null };
+      } else this.rm = { open: true, v: 'kelola', centang: {}, f: null };
+    },
+    rutinSemua: function (ya) { var c = {}; this.rutinBaris.forEach(function (b) { c[b.r.id] = !!ya; }); this.rm.centang = c; },
+    rutinSalin: function (o) { return JSON.parse(JSON.stringify(o)); },
+    rutinBuatSemua: function () {
+      var self = this, bln = this.bulanKini, kode = bln.replace('-', ''), baris = this.rutinBaris, c = this.rm.centang;
+      var pilih = baris.filter(function (b) { return c[b.r.id]; }), lewati = baris.filter(function (b) { return !c[b.r.id]; }).map(function (b) { return b.r.id; });
+      var lama = {}; baris.forEach(function (b) { lama[b.r.id] = b.r.terakhir; b.r.terakhir = bln; });
+      var nm = this.user ? this.user.nama : '', sk = new Date().toISOString();
+      var items = pilih.map(function (b) {
+        var id = 'K' + b.r.id + kode;
+        return { id: id, nama: b.r.nama, keterangan: b.r.keterangan, deadline: b.tgl, tugasMentah: b.r.tugas.map(function (t) { return t.judul; }), tugasPj: b.r.tugas.map(function (t) { return t.pj; }),
+                 selesai: false, oleh: '', tgl: '', antre: 'proses', galat: '', pembuat: nm, dibuat: sk,
+                 tugas: b.r.tugas.map(function (t, i) { return { id: 'tmp' + i + id, judul: t.judul, selesai: false, oleh: '', tgl: '', pj: t.pj.slice(), pembuat: nm, dibuat: sk }; }) };
+      });
+      items.forEach(function (it) { self.kegAntre.push(it); });
+      this.rm.open = false; this.kegFilter = 'semua'; this.qKeg = '';
+      this.tampilToast(items.length ? items.length + ' kegiatan bulanan dibuat. Disimpan di latar belakang.' : 'Kegiatan bulanan bulan ini dilewati.');
+      this.latar({ action: 'rutinBuat', bulan: bln, item: pilih.map(function (b) { return { id: b.r.id, tgl: b.tgl }; }), lewati: lewati },
+        function () { baris.forEach(function (b) { b.r.terakhir = lama[b.r.id]; }); self.kegAntre = self.kegAntre.filter(function (x) { return items.indexOf(x) < 0; }); },
+        function () { items.forEach(function (it) { it.antre = 'selesai'; }); });
+    },
+    rutinSimpanBaru: function (nama, ket, deadline, tugas) {
+      var self = this, id = 'R' + (Math.random().toString(36).slice(2, 12) + '0000000000').replace(/[^a-z0-9]/g, '0').slice(0, 10);
+      var o = { id: id, nama: nama, keterangan: ket || '', hari: parseInt(deadline.slice(8, 10), 10) || 1, tugas: tugas, geser: false, aktif: true, terakhir: deadline.slice(0, 7) };
+      this.rutin.push(o);
+      this.tampilToast('Tersimpan juga sebagai kegiatan bulanan. Bulan depan diingatkan.');
+      this.latar({ action: 'rutinSimpan', r: this.rutinSalin(o) }, function () { self.rutin = self.rutin.filter(function (x) { return x !== o; }); });
+    },
+    rutinForm: function (x) {
+      var tugas = x ? x.tugas.map(function (t) { return t.judul + (t.pj && t.pj.length ? ' ' + t.pj.map(function (h) { return '@' + h; }).join(' ') : ''); }).join('\n') : '';
+      this.rm.f = x ? { id: x.id, nama: x.nama, hari: x.hari, geser: x.geser, keterangan: x.keterangan, tugas: tugas, aktif: x.aktif, terakhir: x.terakhir, error: '' }
+                    : { id: '', nama: '', hari: 10, geser: false, keterangan: '', tugas: '', aktif: true, terakhir: '', error: '' };
+      this.rm.v = 'form';
+    },
+    rutinSimpanForm: function () {
+      var self = this, f = this.rm.f, hari = Math.floor(Number(f.hari));
+      if (!f.nama) { f.error = 'Nama kegiatan wajib diisi.'; return; }
+      if (!(hari >= 1 && hari <= 31)) { f.error = 'Tanggal deadline harus antara 1 dan 31.'; return; }
+      var tugas = String(f.tugas || '').split(/\r?\n/).map(function (l) { return self.mentionDari(l); }).filter(function (m) { return m.judul; }).map(function (m) { return { judul: m.judul, pj: m.pj }; });
+      var id = f.id || ('R' + (Math.random().toString(36).slice(2, 12) + '0000000000').replace(/[^a-z0-9]/g, '0').slice(0, 10));
+      var o = { id: id, nama: f.nama, keterangan: f.keterangan || '', hari: hari, tugas: tugas, geser: !!f.geser, aktif: f.aktif !== false, terakhir: f.terakhir || '' };
+      var snap = this.rutin.slice(), i = this.rutin.map(function (x) { return x.id; }).indexOf(id);
+      if (i > -1) this.rutin.splice(i, 1, o); else this.rutin.push(o);
+      this.rm.v = 'kelola'; this.rm.f = null;
+      this.latar({ action: 'rutinSimpan', r: this.rutinSalin(o) }, function () { self.rutin = snap; });
+    },
+    rutinAktif: function (x) {
+      var self = this; x.aktif = !x.aktif;
+      this.latar({ action: 'rutinSimpan', r: this.rutinSalin(x) }, function () { x.aktif = !x.aktif; });
+    },
+    rutinHapusTanya: function (x) {
+      var self = this;
+      this.tanya('Hapus kegiatan bulanan?', '"' + x.nama + '" tidak akan dibuat lagi tiap bulan. Kegiatan yang sudah dibuat tidak ikut terhapus.', 'Hapus', function () {
+        var i = self.rutin.indexOf(x); if (i < 0) return;
+        self.rutin.splice(i, 1);
+        self.latar({ action: 'rutinHapus', id: x.id }, function () { self.rutin.splice(Math.min(i, self.rutin.length), 0, x); });
+      });
+    },
     tanya: function (judul, teks, tombol, fn) { this.konfirm = { open: true, judul: judul, teks: teks, tombol: tombol, fn: fn }; },
     jalankanKonfirm: function () { var fn = this.konfirm.fn; if (!this.konfirm.open || !fn) return; this.konfirm.open = false; this.konfirm.fn = null; fn.call(this); },
     tgl: function (s) { return s ? new Date(s).toLocaleString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : ''; },
